@@ -1,10 +1,11 @@
 # ASC-ODE
-Team - 14
 
-Bhardwaj Aman - 12333472  
-Sodhi Muskan – 12436439  
-Thakre Yash – 12537785  
-Undre Sanket – 12347493  
+**Team - 14**
+
+- Bhardwaj Aman - 12333472
+- Sodhi Muskan - 12436439
+- Thakre Yash - 12537785
+- Undre Sanket - 12347493
 
 ## Numerical ODE Methods – Mass-Spring Experiments
 
@@ -21,30 +22,38 @@ The following four methods are implemented:
 
 ### Mass-spring model
 
-The experiments use the mass-spring system
+The experiments use the following mass-spring system:
 
-\[
-x'(t)=v(t), \qquad
-v'(t)=-\frac{k}{m}x(t),
-\]
+$$
+\frac{dx}{dt}=v(t), \qquad
+\frac{dv}{dt}=-\frac{k}{m}x(t).
+$$
 
-with mass \(m=1\), stiffness \(k=1\), and initial conditions
+The parameters are:
 
-\[
-x(0)=1,\qquad v(0)=0.
-\]
+- Mass: $m=1$
+- Spring stiffness: $k=1$
+- Initial position: $x(0)=1$
+- Initial velocity: $v(0)=0$
 
-For these parameters, the exact solution is
+For these parameters, the exact solution is:
 
-\[
-x(t)=\cos(t),\qquad v(t)=-\sin(t).
-\]
+$$
+x(t)=\cos(t), \qquad
+v(t)=-\sin(t).
+$$
 
-The corresponding energy is
+The corresponding total mechanical energy is:
 
-\[
-E(t)=\frac12\left(x(t)^2+v(t)^2\right)=0.5.
-\]
+$$
+E(t)=\frac{1}{2}mv(t)^2+\frac{1}{2}kx(t)^2.
+$$
+
+Since $m=1$, $k=1$, and $x(t)^2+v(t)^2=1$, the exact energy is constant:
+
+$$
+E(t)=\frac{1}{2}\left(x(t)^2+v(t)^2\right)=0.5.
+$$
 
 ### Numerical experiments
 
@@ -55,9 +64,24 @@ All four methods are tested with the following numbers of time steps:
 - 200
 - 500
 
-The original experiments use the final time \(T=4\pi\).
+The original experiments use the final simulation time:
 
-Additional long-time experiments are performed using Explicit Euler with final time \(T=20\pi\) and 250, 500, 1000, and 2000 time steps.
+$$
+T=4\pi.
+$$
+
+Additional long-time experiments are performed using Explicit Euler with final time:
+
+$$
+T=20\pi
+$$
+
+and the following numbers of time steps:
+
+- 250
+- 500
+- 1000
+- 2000
 
 ### Results and plots
 
@@ -71,7 +95,12 @@ The plots include:
 - **Combined comparisons:** all four methods compared on the same axes for each original step count.
 - **Long-time Explicit Euler experiments:** time evolution, phase plots, and energy evolution for the longer simulation interval.
 
-The experiments illustrate how the numerical methods differ in accuracy and energy behavior for an oscillatory system. Explicit Euler tends to introduce energy growth, while Implicit Euler introduces numerical damping. Crank–Nicolson preserves the quadratic energy of this linear oscillator, up to numerical solver tolerance. Improved Euler generally gives better accuracy than Explicit Euler for sufficiently small time steps, although it does not exactly preserve energy.
+The experiments illustrate how the numerical methods differ in accuracy and energy behavior for an oscillatory system.
+
+- **Explicit Euler** tends to introduce numerical energy growth.
+- **Implicit Euler** introduces numerical damping.
+- **Crank–Nicolson** preserves the quadratic energy of this linear oscillator, up to numerical solver tolerance.
+- **Improved Euler** generally gives better accuracy than Explicit Euler for sufficiently small time steps, although it does not exactly preserve energy.
 
 ### Building and running
 
@@ -96,7 +125,7 @@ Examples:
 ./build/test_ode crank 100 results/crank_100.txt
 ```
 
-The optional `END_TIME` argument specifies the final simulation time. If omitted, the default final time is \(4\pi\).
+The optional `END_TIME` argument specifies the final simulation time. If omitted, the default final time is $4\pi$.
 
 Example of a longer Explicit Euler simulation:
 

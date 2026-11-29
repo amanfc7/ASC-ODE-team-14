@@ -1,10 +1,10 @@
 # ASC-ODE
 Team - 14
 
-Bhardwaj Aman - 12333472
-Sodhi Muskan – 12436439
-Thakre Yash – 12537785
-Undre Sanket – 12347493
+Bhardwaj Aman - 12333472  
+Sodhi Muskan – 12436439  
+Thakre Yash – 12537785  
+Undre Sanket – 12347493  
 
 ## Numerical ODE Methods – Mass-Spring Experiments
 

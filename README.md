@@ -1,6 +1,6 @@
 # ASC-ODE
 
-**Team - 14**
+## Team - 14
 
 - Bhardwaj Aman - 12333472
 - Sodhi Muskan - 12436439
@@ -95,12 +95,66 @@ The plots include:
 - **Combined comparisons:** all four methods compared on the same axes for each original step count.
 - **Long-time Explicit Euler experiments:** time evolution, phase plots, and energy evolution for the longer simulation interval.
 
-The experiments illustrate how the numerical methods differ in accuracy and energy behavior for an oscillatory system.
+#### Numerical results
 
-- **Explicit Euler** tends to introduce numerical energy growth.
-- **Implicit Euler** introduces numerical damping.
-- **Crank–Nicolson** preserves the quadratic energy of this linear oscillator, up to numerical solver tolerance.
-- **Improved Euler** generally gives better accuracy than Explicit Euler for sufficiently small time steps, although it does not exactly preserve energy.
+The maximum solution error is the largest Euclidean error in the position–velocity vector over all computed time points. The maximum energy deviation is the largest absolute difference between the numerical energy and the exact energy $E=0.5$.
+
+The following table compares all four methods using 500 time steps over $T=4\pi$:
+
+| Method | Maximum solution error | Maximum energy deviation |
+|---|---:|---:|
+| Explicit Euler | 1.710286e-01 | 1.856253e-01 |
+| Improved Euler | 1.358185e-03 | 2.503118e-05 |
+| Implicit Euler | 1.460549e-01 | 1.353710e-01 |
+| Crank–Nicolson | **6.907906e-04** | **6.623830e-07** |
+
+These results show that Crank–Nicolson provides the smallest solution error and preserves energy particularly well. Improved Euler is also substantially more accurate than Explicit Euler. Implicit Euler introduces numerical damping, while Explicit Euler introduces energy growth.
+
+#### Comparison plots
+
+The following plots compare the four methods for the original experiments.
+
+**Position versus time (100 steps)**
+
+![Comparison of position over time](results/comparison_time_100.png)
+
+**Phase plot (100 steps)**
+
+![Comparison of phase trajectories](results/comparison_phase_100.png)
+
+**Energy evolution (100 steps)**
+
+![Comparison of energy over time](results/comparison_energy_100.png)
+
+The position and phase plots show how the numerical trajectories differ from the exact oscillation. The energy plot makes the behaviour of the methods especially clear: Explicit Euler increases energy, Implicit Euler decreases energy, and Crank–Nicolson keeps energy almost constant.
+
+#### Long-time Explicit Euler results
+
+We also investigated Explicit Euler over the longer interval $T=20\pi$.
+
+| Number of steps | Maximum solution error | Maximum energy deviation |
+|---:|---:|---:|
+| 250 | 2.113719e+03 | 2.234519e+06 |
+| 500 | 4.930350e+01 | 1.261993e+03 |
+| 1000 | 6.174877e+00 | 2.521107e+01 |
+| 2000 | 1.682104e+00 | 3.095924e+00 |
+
+The results demonstrate that Explicit Euler becomes highly inaccurate over long simulation times because of its accumulating energy error. Increasing the number of steps improves the result, but significant error remains.
+
+**Explicit Euler energy evolution (1000 steps, long simulation)**
+
+![Long-time Explicit Euler energy](results/explicit_long_1000_energy.png)
+
+#### Discussion and conclusion
+
+The experiments illustrate the importance of choosing an appropriate numerical method and time-step size:
+
+- **Explicit Euler** is simple but introduces energy growth, which becomes particularly problematic over long simulations.
+- **Improved Euler** provides better accuracy than Explicit Euler and exhibits second-order convergence behaviour.
+- **Implicit Euler** is stable for this problem but introduces numerical damping, causing the oscillations to lose energy.
+- **Crank–Nicolson** provides very good accuracy and preserves the quadratic energy of this linear oscillator up to numerical solver tolerance.
+
+Overall, Crank–Nicolson gives the best balance of accuracy and energy preservation in our experiments, while Improved Euler is a significant improvement over Explicit Euler.
 
 ### Building and running
 

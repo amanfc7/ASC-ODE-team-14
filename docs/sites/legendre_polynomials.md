@@ -1,6 +1,6 @@
-# Legendre Polynomials and Automatic Differentiation
+# 18.5 Exercises: Legendre Polynomials and Automatic Differentiation
 
-This example evaluates the Legendre polynomials $P_n(x)$ for orders $0$ through $5$ on $[-1,1]$, and uses the project's `AutoDiff` type to calculate their derivatives. The implementation is in [`src/legendre_poly.cpp`](../../src/legendre_poly.cpp).
+This exercise evaluates the Legendre polynomials $P_n(x)$ for orders $0$ through $5$ on $[-1,1]$, and uses the project's `AutoDiff` type to calculate their derivatives.
 
 ## Recurrence
 
@@ -47,14 +47,14 @@ The derivative is propagated through the recurrence by the `AutoDiff` arithmetic
 
 ## Results
 
-The following figures were generated from [`results/legendre_polynomials.txt`](../../results/legendre_polynomials.txt). The data file contains 100 sample points and columns for each polynomial and its derivative.
+The figures show reference values and derivatives for orders $0$ through $5$. They can be used to compare against values produced by the templated recurrence and `AutoDiff<1>`.
 
 ### Polynomial Values
 
-![Legendre polynomials from order 0 to 5](../../results/legendre_polynomials.png)
+![Legendre polynomials from order 0 to 5](../pictures/legendre_polynomials.png)
 
 ### Derivatives
 
-![Derivatives of Legendre polynomials from order 0 to 5](../../results/legendre_derivatives.png)
+![Derivatives of Legendre polynomials from order 0 to 5](../pictures/legendre_derivatives.png)
 
 At the endpoints, $P_n(1)=1$ and $P_n(-1)=(-1)^n$. These values are visible in the curves and provide a simple check of the recurrence.

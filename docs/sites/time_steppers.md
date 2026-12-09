@@ -79,19 +79,21 @@ The program accepts `explicit`, `improved`, `implicit`, or `crank`, followed by 
 
 ## Mass-Spring Results
 
-The methods were compared on the mass-spring system with $m=k=1$, initial state $(x(0),v(0))=(1,0)$, and final time $T=4\pi$. Its exact solution is $x(t)=\cos(t)$ and $v(t)=-\sin(t)$, with constant energy $E=0.5$. The plots below compare the numerical methods using 100 steps.
+The methods were compared on the mass-spring system with $m=k=1$, initial state $(x(0),v(0))=(1,0)$, and final time $T=4\pi$. Its exact solution is $x(t)=\cos(t)$ and $v(t)=-\sin(t)$, with constant energy $E=0.5$. The figures show the current short- and long-time experiments.
 
-### Position versus time
+### Time Evolution
 
-![Position comparison for all four methods using 100 steps](../../results/comparison_time_100.png)
+![Mass-spring time evolution for explicit and improved Euler](../../results/17.2.2_time_stepping_methods/plots/17.2.2_time_evolution_comparison.png)
 
-### Phase portrait
+![Mass-spring time evolution for explicit Euler, implicit Euler, and Crank-Nicolson](../../results/17.4.1_time_stepping_methods/plots/17.4.1_time_evolution_comparison.png)
 
-![Phase-space comparison for all four methods using 100 steps](../../results/comparison_phase_100.png)
+### Phase Portraits
 
-### Energy over time
+![Mass-spring phase plots for explicit and improved Euler](../../results/17.2.2_time_stepping_methods/plots/17.2.2_phase_plot_comparison.png)
 
-![Energy comparison for all four methods using 100 steps](../../results/comparison_energy_100.png)
+![Mass-spring phase plots for explicit Euler, implicit Euler, and Crank-Nicolson](../../results/17.4.1_time_stepping_methods/plots/17.4.1_phase_plot_comparison.png)
+
+Energy behavior is summarized by the maximum energy deviations in the results table below; an energy-history plot is not included in the current result set.
 
 For 500 steps over $T=4\pi$, the maximum solution error and maximum deviation from the exact energy are:
 
@@ -138,6 +140,6 @@ Explicit Euler was also run to $T=20\pi$. The table shows its maximum solution e
 
 Increasing the number of steps reduces the error, but Explicit Euler still shows substantial energy growth over this long interval.
 
-![Explicit Euler energy over the long interval using 1000 steps](../../results/explicit_long_1000_energy.png)
+![Long-time position and velocity for explicit Euler, implicit Euler, and Crank-Nicolson](../../results/17.4.1_time_stepping_methods/plots/17.4.1_time_evolution_comparison.png)
 
 The current repository includes these mass-spring comparisons and order measurements. The exercise's Catch2-based automated order test and RC-circuit model are not implemented here.

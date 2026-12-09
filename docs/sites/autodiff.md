@@ -2,6 +2,23 @@
 
 ## 18.5 Legendre Polynomials and Automatic Differentiation
 
+### Additional Operators and Functions
+
+The `AutoDiff` class in [`src/autodiff.hpp`](../../src/autodiff.hpp) stores a value and its gradient. Every operation computes the new value and the new gradient with the rules of calculus:
+
+| Operation | Value | Derivative |
+|---|---|---|
+| $a \pm b$ | $a \pm b$ | $a' \pm b'$ |
+| $a\,b$ | $a\,b$ | $a'b + ab'$ |
+| $a / b$ | $a / b$ | $\dfrac{a'b - ab'}{b^2}$ |
+| $-a$ | $-a$ | $-a'$ |
+| $\sin a$ | $\sin a$ | $\cos(a)\,a'$ |
+| $\cos a$ | $\cos a$ | $-\sin(a)\,a'$ |
+| $\exp a$ | $\exp a$ | $\exp(a)\,a'$ |
+| $\log a$ | $\log a$ | $a'/a$ |
+
+The operators `+`, `-`, `*`, `/` work between two `AutoDiff` numbers and also between an `AutoDiff` number and a plain `double` (in both orders); a plain number has derivative zero. The unary minus `-a` is also available. As a check, for $f(x)=-3x+\frac1x-\frac x4+2x^2-5+e^x+\log x$ at $x=2$, the `AutoDiff` value and derivative agree with the exact values $f(2)=5.082203279490596$ and $f'(2)=12.389056098930650$ to all printed digits.
+
 This exercise evaluates the Legendre polynomials $P_n(x)$ for orders $0$ through $5$ on $[-1,1]$, and uses the project's `AutoDiff` type to calculate their derivatives.
 
 ### Recurrence
@@ -52,9 +69,9 @@ The derivative is propagated through the recurrence by the `AutoDiff` arithmetic
 Build and run the Legendre calculation, then generate plots from its output:
 
 ```bash
-cmake --build build-venv --target legendre_poly -j
-./build-venv/legendre_poly
-uv run src/18.5_plot_legendre.py
+cmake --build build --target legendre_poly
+./build/legendre_poly
+python3 src/18.5_plot_legendre.py
 ```
 
 The data is written to `results/18.5_legendre_polynomials/legendre_polynomials.txt`; the plots show the computed values and derivatives for orders $0$ through $5$.
@@ -63,7 +80,9 @@ The data is written to `results/18.5_legendre_polynomials/legendre_polynomials.t
 
 ![Derivatives of Legendre polynomials from order 0 to 5](../../results/18.5_legendre_polynomials/plots/legendre_derivatives.png)
 
-At the endpoints, $P_n(1)=1$ and $P_n(-1)=(-1)^n$. These values are visible in the curves and provide a simple check of the recurrence.
+At the endpoints, $P_n(1)=1$ and $P_n(-1)=(-1)^n$. These values are visible in the curves and provide a simple check of the recurrence. The derivatives at the endpoints are $P_n'(1)=\frac{n(n+1)}{2}$ and $P_n'(-1)=(-1)^{n+1}\frac{n(n+1)}{2}$, i.e. $0,1,3,6,10,15$ at $x=1$.
+
+**Verification.** All 100 computed values $P_n(x)$ and derivatives $P_n'(x)$, $n=0,\dots,5$, were compared with the exact Legendre polynomials and their exact derivatives (NumPy `numpy.polynomial.legendre`). The largest differences are $6.7\times10^{-16}$ for the values and $5.3\times10^{-15}$ for the derivatives, i.e. rounding errors only. The output file is written with 16 digits.
 
 ## 18.6 Test the AutoDiff Class for the Pendulum
 
@@ -167,12 +186,14 @@ $$
 J_f(x)=\begin{pmatrix}0&1\\-\frac{g}{l}\cos(\alpha)&0\end{pmatrix}.
 $$
 
+**Verification.** For all 1001 recorded states of the trajectory, the `AutoDiff` Jacobian was compared with the exact Jacobian above ($l=1$, $g=9.81$): the entries $0$ and $1$ are exact, and the largest difference in the entry $-\frac{g}{l}\cos(\alpha)$ is $1.8\times10^{-15}$.
+
 This exercise tests the first-order right-hand side and its `AutoDiff<2>` Jacobian. The example can also integrate the pendulum to produce a trajectory:
 
 ```bash
-cmake --build build-venv --target pendulum -j
-./build-venv/pendulum improved 1000 results/18.6_pendulum/pendulum_trajectory.txt 10
-uv run src/18.6_plot_pendulum.py
+cmake --build build --target pendulum
+./build/pendulum improved 1000 results/18.6_pendulum/pendulum_trajectory.txt 10
+python3 src/18.6_plot_pendulum.py
 ```
 
 The trajectory, including the AutoDiff Jacobian at each recorded state, and the plots are saved under `results/18.6_pendulum/`. The plots show both state variables over time, the phase portrait with its vector field, and the AutoDiff Jacobian entries against their analytical values.

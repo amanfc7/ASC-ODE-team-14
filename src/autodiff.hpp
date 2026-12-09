@@ -125,6 +125,37 @@ namespace ASC_ode
     return result;
   }
 
+  // Exercise 18.5: additional useful operators
+
+  // unary minus: -a
+  template <size_t N, typename T = double>
+  AutoDiff<N, T> operator- (const AutoDiff<N, T>& a)
+  {
+    AutoDiff<N, T> result(-a.value());
+    for (size_t i = 0; i < N; i++)
+      result.deriv()[i] = -a.deriv()[i];
+    return result;
+  }
+
+  // mixed operations with a plain number (the number has derivative 0)
+  template <size_t N, typename T = double>
+  auto operator+ (const AutoDiff<N, T>& a, T b) { return a + AutoDiff<N, T>(b); }
+
+  template <size_t N, typename T = double>
+  auto operator- (const AutoDiff<N, T>& a, T b) { return a - AutoDiff<N, T>(b); }
+
+  template <size_t N, typename T = double>
+  auto operator* (T a, const AutoDiff<N, T>& b) { return AutoDiff<N, T>(a) * b; }
+
+  template <size_t N, typename T = double>
+  auto operator* (const AutoDiff<N, T>& a, T b) { return a * AutoDiff<N, T>(b); }
+
+  template <size_t N, typename T = double>
+  auto operator/ (const AutoDiff<N, T>& a, T b) { return a / AutoDiff<N, T>(b); }
+
+  template <size_t N, typename T = double>
+  auto operator/ (T a, const AutoDiff<N, T>& b) { return AutoDiff<N, T>(a) / b; }
+
   // sin and cos of doubles must still be found next to the AutoDiff versions
   using std::sin;
   using std::cos;

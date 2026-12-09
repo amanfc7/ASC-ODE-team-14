@@ -47,6 +47,7 @@ int main() {
         std::cerr << "Error: Could not open file for writing." << std::endl;
         return 1;
     }
+    outfile.precision(16);   // write all digits of a double
     // write header
     outfile << "x ";
     for (int k = 0; k <= n; ++k) {

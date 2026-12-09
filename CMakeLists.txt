@@ -17,8 +17,15 @@ target_link_libraries (demo_autodiff PUBLIC nanoblas)
 
 # Task 17.2.2 and 17.4.1: Time-stepping methods
 add_executable(task17
-    src/17.2.2_time_stepping_methods.cpp
+    src/17.2.2_time_stepping_methods.cpp    
     src/17.4.1_implicit_and_crank_nicolson.cpp
 )
 
 target_link_libraries(task17 PUBLIC nanoblas)
+
+# Task 19: Runge-Kutta methods
+add_executable(task19
+    src/19_runge_kutta.cpp
+    src/19_butcher_check.cpp
+)
+target_link_libraries(task19 PUBLIC nanoblas)

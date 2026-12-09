@@ -9,216 +9,150 @@
 
 ## Numerical ODE Methods – Mass-Spring Experiments
 
-This project extends the ASC-ODE package with numerical time-stepping methods and experiments using a mass-spring system.
+This project extends the ASC-ODE package with numerical time-stepping methods and compares their performance on a mass-spring system.
 
-### Implemented methods:
+### Implemented methods
 
-The following four methods are implemented:
+Four numerical methods are implemented:
 
-1. **Explicit Euler** – an explicit first-order time-stepping method.
-2. **Improved Euler (Explicit Midpoint)** – an explicit second-order method that evaluates the right-hand side at the midpoint of each time step.
-3. **Implicit Euler** – an implicit first-order method. Each time step is solved using Newton's method.
-4. **Crank–Nicolson** – an implicit second-order method using the average of the right-hand side at the old and new solution.
+1. **Explicit Euler** – explicit first-order method.
+2. **Improved Euler (Explicit Midpoint)** – explicit second-order method.
+3. **Implicit Euler** – implicit first-order method, solved using Newton's method.
+4. **Crank–Nicolson** – implicit second-order method using the average of the right-hand side at the old and new solution.
 
 ### Mass-spring model
 
-The experiments use the following mass-spring system:
+The experiments use the system
 
-$$
+\[
 \frac{dx}{dt}=v(t), \qquad
 \frac{dv}{dt}=-\frac{k}{m}x(t).
-$$
+\]
 
-The parameters are:
+The parameters and initial conditions are
 
-- Mass: $m=1$
-- Spring stiffness: $k=1$
-- Initial position: $x(0)=1$
-- Initial velocity: $v(0)=0$
+- Mass: \(m=1\)
+- Spring stiffness: \(k=1\)
+- Initial position: \(x(0)=1\)
+- Initial velocity: \(v(0)=0\)
 
-For these parameters, the exact solution is:
+The exact solution is
 
-$$
-x(t)=\cos(t), \qquad
-v(t)=-\sin(t).
-$$
+\[
+x(t)=\cos(t), \qquad v(t)=-\sin(t).
+\]
 
-The corresponding total mechanical energy is:
+The total mechanical energy is
 
-$$
-E(t)=\frac{1}{2}mv(t)^2+\frac{1}{2}kx(t)^2.
-$$
+\[
+E(t)=\frac12 mv(t)^2+\frac12 kx(t)^2.
+\]
 
-Since $m=1$, $k=1$, and $x(t)^2+v(t)^2=1$, the exact energy is constant:
+For these parameters, the exact energy is constant:
 
-$$
-E(t)=\frac{1}{2}\left(x(t)^2+v(t)^2\right)=0.5.
-$$
+\[
+E(t)=\frac12(x(t)^2+v(t)^2)=0.5.
+\]
 
 ### Numerical experiments
 
-All four methods are tested with the following numbers of time steps:
+We use five different numbers of time steps:
 
-- 50
-- 100
-- 200
-- 500
+\[
+N=100,\;200,\;500,\;1000,\;2000.
+\]
 
-The original experiments use the final simulation time:
+Two simulation intervals are considered:
 
-$$
-T=4\pi.
-$$
+\[
+T=4\pi \qquad \text{and} \qquad T=20\pi.
+\]
 
-Additional long-time experiments are performed using Explicit Euler with final time:
+**Exercise 17.2.2:** Explicit Euler and Improved Euler are compared for both simulation intervals and all five step counts.
 
-$$
-T=20\pi
-$$
-
-and the following numbers of time steps:
-
-- 250
-- 500
-- 1000
-- 2000
+**Exercise 17.4.1:** Explicit Euler, Implicit Euler and Crank–Nicolson are compared for both intervals and all five step counts. Improved Euler is also included in the numerical experiment data.
 
 ### Results and plots
 
-The `results/` directory contains the numerical solution data and generated plots.
+All numerical solution data, summary tables and plots are stored in the `results/` directory, separated by exercise.
 
-The plots include:
+#### Exercise 17.2.2 – Explicit and Improved Euler
 
-- **Time evolution:** numerical position and velocity compared with the exact solution.
-- **Phase plots:** velocity against position, showing the numerical trajectory.
-- **Energy evolution:** numerical energy compared with the exact constant energy.
-- **Combined comparisons:** all four methods compared on the same axes for each original step count.
-- **Long-time Explicit Euler experiments:** time evolution, phase plots, and energy evolution for the longer simulation interval.
+The following plots compare the two explicit methods:
 
-#### Numerical results
+**Time evolution**
 
-The maximum solution error is the largest Euclidean error in the position–velocity vector over all computed time points. The maximum energy deviation is the largest absolute difference between the numerical energy and the exact energy $E=0.5$.
+![Time evolution comparison](results/17.2.2_time_stepping_methods/plots/17.2.2_time_evolution_comparison.png)
 
-The following table compares all four methods using 500 time steps over $T=4\pi$:
+**Phase plot**
 
-| Method | Maximum solution error | Maximum energy deviation |
-|---|---:|---:|
-| Explicit Euler | 1.710286e-01 | 1.856253e-01 |
-| Improved Euler | 1.358185e-03 | 2.503118e-05 |
-| Implicit Euler | 1.460549e-01 | 1.353710e-01 |
-| Crank–Nicolson | **6.907906e-04** | **6.623830e-07** |
+![Phase plot comparison](results/17.2.2_time_stepping_methods/plots/17.2.2_phase_plot_comparison.png)
 
-These results show that Crank–Nicolson provides the smallest solution error and preserves energy particularly well. Improved Euler is also substantially more accurate than Explicit Euler. Implicit Euler introduces numerical damping, while Explicit Euler introduces energy growth.
+**Convergence comparison**
 
-#### Comparison plots
+![Convergence comparison](results/17.2.2_time_stepping_methods/plots/17.2.2_convergence_comparison.png)
 
-The following plots compare the four methods for the original experiments.
+The results show that Explicit Euler introduces increasing energy error, while Improved Euler is considerably more accurate. Reducing the step size improves the accuracy of both methods.
 
-**Position versus time (100 steps)**
+#### Exercise 17.4.1 – Implicit Euler and Crank–Nicolson
 
-![Comparison of position over time](results/comparison_time_100.png)
+The following plots compare Explicit Euler, Implicit Euler and Crank–Nicolson:
 
-**Phase plot (100 steps)**
+**Time evolution**
 
-![Comparison of phase trajectories](results/comparison_phase_100.png)
+![Time evolution comparison](results/17.4.1_time_stepping_methods/plots/17.4.1_time_evolution_comparison.png)
 
-**Energy evolution (100 steps)**
+**Phase plot**
 
-![Comparison of energy over time](results/comparison_energy_100.png)
+![Phase plot comparison](results/17.4.1_time_stepping_methods/plots/17.4.1_phase_plot_comparison.png)
 
-The position and phase plots show how the numerical trajectories differ from the exact oscillation. The energy plot makes the behaviour of the methods especially clear: Explicit Euler increases energy, Implicit Euler decreases energy, and Crank–Nicolson keeps energy almost constant.
+**Convergence comparison**
 
-#### Long-time Explicit Euler results
+![Convergence comparison](results/17.4.1_time_stepping_methods/plots/17.4.1_convergence_comparison.png)
 
-We also investigated Explicit Euler over the longer interval $T=20\pi$.
+The numerical results demonstrate three different behaviours:
 
-| Number of steps | Maximum solution error | Maximum energy deviation |
-|---:|---:|---:|
-| 250 | 2.113719e+03 | 2.234519e+06 |
-| 500 | 4.930350e+01 | 1.261993e+03 |
-| 1000 | 6.174877e+00 | 2.521107e+01 |
-| 2000 | 1.682104e+00 | 3.095924e+00 |
+- **Explicit Euler:** energy increases over time, leading to growing oscillations and significant errors, especially for long simulations.
+- **Implicit Euler:** energy decreases because of numerical damping, causing the oscillations to shrink.
+- **Crank–Nicolson:** energy is preserved to numerical solver tolerance for this linear oscillator. Some phase error remains, but the solution accuracy improves as the step size decreases.
 
-The results demonstrate that Explicit Euler becomes highly inaccurate over long simulation times because of its accumulating energy error. Increasing the number of steps improves the result, but significant error remains.
+### Summary and conclusion
 
-**Explicit Euler energy evolution (1000 steps, long simulation)**
+The experiments demonstrate the influence of the numerical method and time-step size on the accuracy and energy behaviour of the mass-spring system.
 
-![Long-time Explicit Euler energy](results/explicit_long_1000_energy.png)
+Improved Euler provides a substantial accuracy improvement over Explicit Euler. Implicit Euler introduces numerical damping, whereas Crank–Nicolson preserves the system's energy particularly well.
 
-#### Discussion and conclusion
-
-The experiments illustrate the importance of choosing an appropriate numerical method and time-step size:
-
-- **Explicit Euler** is simple but introduces energy growth, which becomes particularly problematic over long simulations.
-- **Improved Euler** provides better accuracy than Explicit Euler and exhibits second-order convergence behaviour.
-- **Implicit Euler** is stable for this problem but introduces numerical damping, causing the oscillations to lose energy.
-- **Crank–Nicolson** provides very good accuracy and preserves the quadratic energy of this linear oscillator up to numerical solver tolerance.
-
-Overall, Crank–Nicolson gives the best balance of accuracy and energy preservation in our experiments, while Improved Euler is a significant improvement over Explicit Euler.
+Overall, Crank–Nicolson gives very good accuracy and energy preservation for this oscillator. Using smaller time steps generally improves the numerical solution.
 
 ### Building and running
 
-Build the ODE demo target:
+Configure and build the Task 17 executable:
 
 ```bash
-cmake --build build --target test_ode -j
+cmake -S . -B build
+cmake --build build --target task17
 ```
 
-Run a simulation using:
+Run both exercises:
 
 ```bash
-./build/test_ode METHOD STEPS OUTPUT_FILE [END_TIME]
+./build/task17
 ```
 
-Examples:
-
-```bash
-./build/test_ode explicit 100 results/explicit_100.txt
-./build/test_ode improved 100 results/improved_100.txt
-./build/test_ode implicit 100 results/implicit_100.txt
-./build/test_ode crank 100 results/crank_100.txt
-```
-
-The optional `END_TIME` argument specifies the final simulation time. If omitted, the default final time is $4\pi$.
-
-Example of a longer Explicit Euler simulation:
-
-```bash
-./build/test_ode explicit 1000 results/explicit_long_1000.txt 62.8318530718
-```
+The executable generates the numerical result files and summary tables in the corresponding exercise result directories.
 
 ### Generating plots
 
-Generate individual plots for all available standard experiments:
+Generate the plots for Exercise 17.2.2:
 
 ```bash
-python3 demos/plotmassspring.py
+python3 src/17.2.2_plot_results.py
 ```
 
-Generate plots for one specific result file:
+Generate the plots for Exercise 17.4.1:
 
 ```bash
-python3 demos/plotmassspring.py results/explicit_100.txt
+python3 src/17.4.1_plot_results.py
 ```
 
-Generate combined comparisons of all four methods:
-
-```bash
-python3 demos/compare_methods.py
-```
-
-## Documentation
-
-The documentation in `docs/` is a [Jupyter Book](https://jupyterbook.org) (version 2).
-
-To preview it locally:
-
-```bash
-pip install "jupyter-book>=2"
-cd docs
-jupyter-book start
-```
-
-On every push to `main`, the GitHub workflow `.github/workflows/docs.yml` builds it and publishes it on GitHub Pages.
-
-Once per repository, set **Settings → Pages → Source** to **GitHub Actions**. In a fork, also enable workflows in the Actions tab.
+The generated figures are saved in the respective `plots/` directories.

@@ -70,7 +70,7 @@ $$
 
 **Exercise 17.2.2:** Explicit Euler and Improved Euler are compared for both simulation intervals and all five step counts.
 
-**Exercise 17.4.1:** Explicit Euler, Implicit Euler and Crank–Nicolson are compared for both intervals and all five step counts. Improved Euler is also included in the numerical experiment data.
+**Exercise 17.4.1:** Explicit Euler, Improved Euler, Implicit Euler and Crank–Nicolson are compared for both intervals and all five step counts.
 
 ### Results and plots
 
@@ -96,7 +96,7 @@ The results show that Explicit Euler introduces increasing energy error, while I
 
 #### Exercise 17.4.1 – Implicit Euler and Crank–Nicolson
 
-The following plots compare Explicit Euler, Implicit Euler and Crank–Nicolson:
+The following plots compare Explicit Euler, Improved Euler, Implicit Euler and Crank–Nicolson:
 
 **Time evolution**
 
@@ -110,17 +110,105 @@ The following plots compare Explicit Euler, Implicit Euler and Crank–Nicolson:
 
 ![Convergence comparison](results/17.4.1_time_stepping_methods/plots/17.4.1_convergence_comparison.png)
 
-The numerical results demonstrate three different behaviours:
+The numerical results demonstrate different behaviours:
 
 - **Explicit Euler:** energy increases over time, leading to growing oscillations and significant errors, especially for long simulations.
+- **Improved Euler:** provides better accuracy and energy behaviour than Explicit Euler.
 - **Implicit Euler:** energy decreases because of numerical damping, causing the oscillations to shrink.
 - **Crank–Nicolson:** energy is preserved to numerical solver tolerance for this linear oscillator. Some phase error remains, but the solution accuracy improves as the step size decreases.
+
+### Convergence-order measurement – Exercise 17.4.1
+
+The convergence order of all four time-stepping methods is measured using the mass-spring system with $m=k=1$ and initial condition $y(0)=(1,0)$.
+
+The simulation is performed up to $T=2\pi$, where the exact final solution is $y(T)=(1,0)$.
+
+The number of time steps is varied as follows:
+
+$$
+N=2^4,2^5,\ldots,2^{12}.
+$$
+
+For each method, the final solution error is calculated:
+
+$$
+e(\tau)=\|y_N-y(T)\|.
+$$
+
+The experimental convergence order is determined using two consecutive step sizes:
+
+$$
+p=\log_2\left(\frac{e(\tau)}{e(\tau/2)}\right).
+$$
+
+The measured errors are stored in `results/17.4.1_convergence/convergence_errors.csv`.
+
+**Convergence-order plot**
+
+![Convergence orders](results/17.4.1_convergence/plots/convergence_orders.png)
+
+The measured convergence orders, obtained from a linear fit in the double-logarithmic plot, are:
+
+| Method | Expected order | Measured order |
+|---|---:|---:|
+| Explicit Euler | 1 | 1.0861 |
+| Improved Euler | 2 | 2.0019 |
+| Implicit Euler | 1 | 0.9167 |
+| Crank–Nicolson | 2 | 1.9973 |
+
+The measured orders are close to the theoretical values. Explicit Euler and Implicit Euler show first-order convergence, while Improved Euler and Crank–Nicolson show second-order convergence.
+
+### Automated convergence tests with Catch2
+
+The convergence-order measurement is also implemented as an automated test using Catch2.
+
+The test is located in `tests/test_convergence.cpp`. It uses the same mass-spring problem and calculates the errors for two consecutive step sizes, corresponding to $N=2048$ and $N=4096$.
+
+For each method, the measured order is calculated as
+
+$$
+p=\log_2\left(\frac{e(\tau)}{e(\tau/2)}\right).
+$$
+
+Catch2 `REQUIRE` assertions verify that the measured order differs from the expected theoretical order by no more than $0.1$:
+
+$$
+|p-p_{\mathrm{expected}}|\leq 0.1.
+$$
+
+The automated tests cover all four implemented methods:
+
+- Explicit Euler: expected order 1.
+- Improved Euler: expected order 2.
+- Implicit Euler: expected order 1.
+- Crank–Nicolson: expected order 2.
+
+The test uses a reusable template function, `checkConvergenceOrder`, so that additional time-stepping methods can be tested by adding another test section with the corresponding expected order.
+
+Catch2 is integrated into the project through CMake using `FetchContent`.
+
+To configure and build the automated test, run:
+
+```bash
+cmake -S . -B build
+cmake --build build --target test_convergence
+```
+
+To execute the test suite, run:
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+All four convergence-order tests passed successfully.
 
 ### Summary and conclusion
 
 The experiments demonstrate the influence of the numerical method and time-step size on the accuracy and energy behaviour of the mass-spring system.
 
 Improved Euler provides a substantial accuracy improvement over Explicit Euler. Implicit Euler introduces numerical damping, whereas Crank–Nicolson preserves the system's energy particularly well.
+
+The convergence measurements confirm the expected theoretical orders: first order for Explicit and Implicit Euler, and second order for Improved Euler and Crank–Nicolson. These results are also verified automatically using Catch2.
 
 Overall, Crank–Nicolson gives very good accuracy and energy preservation for this oscillator. Using smaller time steps generally improves the numerical solution.
 
@@ -156,3 +244,11 @@ python3 src/17.4.1_plot_results.py
 ```
 
 The generated figures are saved in the respective `plots/` directories.
+
+Generate the convergence-order plot:
+
+```bash
+python3 src/17.4.1_convergence_plot.py
+```
+
+The figure is saved in `results/17.4.1_convergence/plots/`.

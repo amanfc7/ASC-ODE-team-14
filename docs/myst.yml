@@ -4,12 +4,17 @@ project:
   title: ASC-ODE
   description: A C++ library for solving ordinary differential equations
   authors:
-    - name: Your Name            # put your names here
+    - name: Aman Bhardwaj
+    - name: Muskan Sodhi
+    - name: Sanket Undre
+    - name: Yash Thakre
+
   github: https://github.com/TUWien-ASC/ASC-ODE   # change to your fork
   toc:
-    - file: intro.md
-    # add more pages of your user manual here, e.g.
-    # - file: timesteppers.md
+    - file: sites/intro.md
+    - file: sites/time_steppers.md
+    - file: sites/legendre_polynomials.md
+    - file: sites/pendulum.md
 
 site:
   template: book-theme

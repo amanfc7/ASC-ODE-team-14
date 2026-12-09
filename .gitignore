@@ -38,3 +38,5 @@ build
 
 docs/_build
 demos/output*.txt
+
+build-venv

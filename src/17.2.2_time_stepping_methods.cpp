@@ -201,6 +201,7 @@ void printResultsTable(
 }
 
 void runTask1741();
+void runTaskConvergence();
 
 int main()
 {
@@ -266,6 +267,9 @@ int main()
   std::cout << "\nStarting Exercise 17.4.1...\n";
 
   runTask1741();
+
+  std::cout << "\nStarting convergence experiment...\n";
+  runTaskConvergence();
 
   return 0;
 }

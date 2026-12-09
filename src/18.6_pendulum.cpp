@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 #include <memory>
 #include <numbers>
 #include <string>
@@ -52,7 +53,9 @@ public:
 int main(int argc, char* argv[]) {
   std::string method = (argc > 1) ? argv[1] : "improved";
   int steps = (argc > 2) ? std::stoi(argv[2]) : 1000;
-  std::string filename = (argc > 3) ? argv[3] : "results/pendulum_trajectory.txt";
+  std::string filename = (argc > 3)
+    ? argv[3]
+    : "results/18.6_pendulum/pendulum_trajectory.txt";
   double end_time = (argc > 4) ? std::stod(argv[4]) : 10.0;
 
   if (steps <= 0 || end_time <= 0.0) {
@@ -78,20 +81,30 @@ int main(int argc, char* argv[]) {
     return 1;
   }
 
-  std::ofstream outfile(filename);
+  const std::filesystem::path output_path(filename);
+  if (!output_path.parent_path().empty())
+    std::filesystem::create_directories(output_path.parent_path());
+  std::ofstream outfile(output_path);
   if (!outfile) {
     std::cerr << "Could not open output file: " << filename << "\n";
     return 1;
   }
 
   outfile.precision(16);
-  outfile << "time angle angular_velocity\n";
-  outfile << 0.0 << " " << state(0) << " " << state(1) << "\n";
+  outfile << "time angle angular_velocity j00 j01 j10 j11\n";
+  Matrix<double> jacobian(2, 2);
+  auto write_state = [&](double time) {
+    rhs->evaluateDeriv(state, jacobian);
+    outfile << time << " " << state(0) << " " << state(1) << " "
+            << jacobian(0, 0) << " " << jacobian(0, 1) << " "
+            << jacobian(1, 0) << " " << jacobian(1, 1) << "\n";
+  };
+  write_state(0.0);
 
   for (int step = 0; step < steps; ++step) {
     stepper->doStep(step_size, state);
     double time = (step + 1) * step_size;
-    outfile << time << " " << state(0) << " " << state(1) << "\n";
+    write_state(time);
   }
 
   std::cout << "Method: " << method

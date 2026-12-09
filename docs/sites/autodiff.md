@@ -49,11 +49,19 @@ The derivative is propagated through the recurrence by the `AutoDiff` arithmetic
 
 ### Results
 
-The figures show reference values and derivatives for orders $0$ through $5$. They can be used to compare against values produced by the templated recurrence and `AutoDiff<1>`.
+Build and run the Legendre calculation, then generate plots from its output:
 
-![Legendre polynomials from order 0 to 5](../pictures/legendre_polynomials.png)
+```bash
+cmake --build build-venv --target legendre_poly -j
+./build-venv/legendre_poly
+uv run src/18.5_plot_legendre.py
+```
 
-![Derivatives of Legendre polynomials from order 0 to 5](../pictures/legendre_derivatives.png)
+The data is written to `results/18.5_legendre_polynomials/legendre_polynomials.txt`; the plots show the computed values and derivatives for orders $0$ through $5$.
+
+![Legendre polynomials from order 0 to 5](../../results/18.5_legendre_polynomials/plots/legendre_polynomials.png)
+
+![Derivatives of Legendre polynomials from order 0 to 5](../../results/18.5_legendre_polynomials/plots/legendre_derivatives.png)
 
 At the endpoints, $P_n(1)=1$ and $P_n(-1)=(-1)^n$. These values are visible in the curves and provide a simple check of the recurrence.
 
@@ -159,4 +167,18 @@ $$
 J_f(x)=\begin{pmatrix}0&1\\-\frac{g}{l}\cos(\alpha)&0\end{pmatrix}.
 $$
 
-This exercise tests the first-order right-hand side and its `AutoDiff<2>` Jacobian; it does not require trajectory plots.
+This exercise tests the first-order right-hand side and its `AutoDiff<2>` Jacobian. The example can also integrate the pendulum to produce a trajectory:
+
+```bash
+cmake --build build-venv --target pendulum -j
+./build-venv/pendulum improved 1000 results/18.6_pendulum/pendulum_trajectory.txt 10
+uv run src/18.6_plot_pendulum.py
+```
+
+The trajectory, including the AutoDiff Jacobian at each recorded state, and the plots are saved under `results/18.6_pendulum/`. The plots show both state variables over time, the phase portrait with its vector field, and the AutoDiff Jacobian entries against their analytical values.
+
+![Pendulum state over time](../../results/18.6_pendulum/plots/pendulum_time.png)
+
+![Pendulum phase portrait and vector field](../../results/18.6_pendulum/plots/pendulum_vector_field.png)
+
+![AutoDiff and analytical Jacobian comparison](../../results/18.6_pendulum/plots/pendulum_jacobian.png)

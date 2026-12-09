@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 #include <vector>
 #include <autodiff.hpp>
 
@@ -39,8 +40,9 @@ int main() {
     std::vector<std::vector<double>> P_values(n + 1, std::vector<double>(num_points));
     std::vector<std::vector<double>> P_deriv_values(n + 1, std::vector<double>(num_points));
 
-    //write to a file
-    std::ofstream outfile("results/legendre_polynomials.txt");
+    const std::filesystem::path output_path = "results/18.5_legendre_polynomials/legendre_polynomials.txt";
+    std::filesystem::create_directories(output_path.parent_path());
+    std::ofstream outfile(output_path);
     if (!outfile.is_open()) {
         std::cerr << "Error: Could not open file for writing." << std::endl;
         return 1;

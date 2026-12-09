@@ -24,49 +24,49 @@ Four numerical methods are implemented:
 
 The experiments use the system
 
-\[
+$$
 \frac{dx}{dt}=v(t), \qquad
 \frac{dv}{dt}=-\frac{k}{m}x(t).
-\]
+$$
 
-The parameters and initial conditions are
+The parameters and initial conditions are:
 
-- Mass: \(m=1\)
-- Spring stiffness: \(k=1\)
-- Initial position: \(x(0)=1\)
-- Initial velocity: \(v(0)=0\)
+- Mass: $m=1$
+- Spring stiffness: $k=1$
+- Initial position: $x(0)=1$
+- Initial velocity: $v(0)=0$
 
 The exact solution is
 
-\[
+$$
 x(t)=\cos(t), \qquad v(t)=-\sin(t).
-\]
+$$
 
 The total mechanical energy is
 
-\[
-E(t)=\frac12 mv(t)^2+\frac12 kx(t)^2.
-\]
+$$
+E(t)=\frac{1}{2}mv(t)^2+\frac{1}{2}kx(t)^2.
+$$
 
 For these parameters, the exact energy is constant:
 
-\[
-E(t)=\frac12(x(t)^2+v(t)^2)=0.5.
-\]
+$$
+E(t)=\frac{1}{2}\left(x(t)^2+v(t)^2\right)=0.5.
+$$
 
 ### Numerical experiments
 
 We use five different numbers of time steps:
 
-\[
+$$
 N=100,\;200,\;500,\;1000,\;2000.
-\]
+$$
 
 Two simulation intervals are considered:
 
-\[
+$$
 T=4\pi \qquad \text{and} \qquad T=20\pi.
-\]
+$$
 
 **Exercise 17.2.2:** Explicit Euler and Improved Euler are compared for both simulation intervals and all five step counts.
 

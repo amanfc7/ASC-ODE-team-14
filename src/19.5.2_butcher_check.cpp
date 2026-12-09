@@ -1,14 +1,9 @@
-// Exercise 19: check computeABfromC
-//
-// computeABfromC gets only the points c and computes a and b such that
-//   sum_l b_l   c_l^k = int_0^1   x^k dx     (0 <= k < s)
-//   sum_l a_jl  c_l^k = int_0^c_j x^k dx     (0 <= j, k < s)
-// We give it the c-values of Gauss-Legendre (s = 2, 3) and Radau IIA (s = 2, 3)
-// and compare the computed a and b with the known Butcher tableaus
-// (lecture notes and https://en.wikipedia.org/wiki/List_of_Runge-Kutta_methods).
-// We also check that the functions GaussLegendre and GaussRadau give the same c.
+// Exercise 19.5.2: check computeABfromC
+
 
 #include <iostream>
+#include <fstream>
+#include <filesystem>
 #include <cmath>
 #include <string>
 
@@ -42,7 +37,7 @@ void printTableau(const Matrix<> & a, const Vector<> & b, const Vector<> & c)
 // compute a, b from c, print them, and compare with the known tableau
 void checkMethod(const std::string & name,
                  const Matrix<> & aKnown, const Vector<> & bKnown, const Vector<> & cKnown,
-                 const Vector<> & cFromFunction)
+                 const Vector<> & cFromFunction, std::ofstream & csv)
 {
   int s = cKnown.size();
   auto [a, b] = computeABfromC(cKnown);
@@ -63,11 +58,18 @@ void checkMethod(const std::string & name,
   std::printf("  max |a - a_known|                 = %.2e\n", diffA);
   std::printf("  max |b - b_known|                 = %.2e\n", diffB);
   std::printf("  max |c (Gauss function) - c_known| = %.2e\n", diffC);
+
+  csv << name << "," << diffA << "," << diffB << "," << diffC << "\n";
 }
 
 
 void runButcherCheck()
 {
+  std::filesystem::path results_dir = "results/19.5.2_butcher_check";
+  std::filesystem::create_directories(results_dir);
+  std::ofstream csv(results_dir / "butcher_check.csv");
+  csv << "method,max_diff_a,max_diff_b,max_diff_c\n";
+
   double r3  = std::sqrt(3.0);
   double r6  = std::sqrt(6.0);
   double r15 = std::sqrt(15.0);
@@ -105,8 +107,8 @@ void runButcherCheck()
   GaussRadau(cRa2, wRa2);
   GaussRadau(cRa3, wRa3);
 
-  checkMethod("Gauss-Legendre s=2", aGL2, bGL2, cGL2, cG2);
-  checkMethod("Radau IIA s=2",      aR2,  bR2,  cR2,  cRa2);
-  checkMethod("Gauss-Legendre s=3", aGL3, bGL3, cGL3, cG3);
-  checkMethod("Radau IIA s=3",      aR3,  bR3,  cR3,  cRa3);
+  checkMethod("Gauss-Legendre s=2", aGL2, bGL2, cGL2, cG2, csv);
+  checkMethod("Radau IIA s=2",      aR2,  bR2,  cR2,  cRa2, csv);
+  checkMethod("Gauss-Legendre s=3", aGL3, bGL3, cGL3, cG3, csv);
+  checkMethod("Radau IIA s=3",      aR3,  bR3,  cR3,  cRa3, csv);
 }

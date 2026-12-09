@@ -413,3 +413,68 @@ python3 src/17.4.1_electric_network_plot.py
 ```
 
 The two RC circuit figures are saved in `results/17.4.1_electric_network/plots/`.
+
+## Runge–Kutta Methods – Exercise 19.5
+
+A Runge–Kutta method with $s$ stages computes several slopes inside one time step:
+
+$$
+k^j = f\Big(y_n + \tau \sum_{l=0}^{s-1} a_{jl}\, k^l\Big), \qquad
+y_{n+1} = y_n + \tau \sum_{j=0}^{s-1} b_j\, k^j .
+$$
+
+The method is defined by its Butcher tableau $(a,b,c)$. The implicit Runge–Kutta time-stepper `ImplicitRungeKutta` and the functions `GaussLegendre`, `GaussRadau` and `computeABfromC` (`src/implicitRK.hpp`) were merged from the branch `RungeKutta` of the course repository.
+
+### Implemented and tested
+
+- **19.5.1 Comparison of Runge–Kutta methods** – all methods are compared by their errors in the convergence experiment of 19.5.3.
+- **19.5.2 Check of `computeABfromC`** (`src/19.5.2_butcher_check.cpp`) for Gauss–Legendre and Radau IIA with $s=2,3$.
+- **19.5.3 Convergence orders** (`src/19.5.3_convergence.cpp`) of Gauss–Legendre and Radau IIA with $s=1,2,3$, and of explicit $RK_2$ and $RK_4$.
+- **19.5.4 Gauss points** (`src/19.5.4_gauss_points.cpp`) computed with the Legendre recurrence, `AutoDiff` (Exercise 18.5) and Newton's method.
+- **19.5.5 `ExplicitRungeKutta`** (`src/explicitRK.hpp`) – explicit Runge–Kutta method for an arbitrary Butcher tableau with strictly lower triangular $a$. The stages are computed one after the other, without Newton's method. It has the same constructor as `ImplicitRungeKutta`. The classical $RK_4$ tableau is provided as `RK4a`, `RK4b`, `RK4c`; its order 4 is verified in 19.5.3.
+
+All parts are run by one executable, `task19` (`src/19.5_runge_kutta_main.cpp`).
+
+### Check of `computeABfromC` – Exercise 19.5.2
+
+Given only the $c$-values, `computeABfromC` reproduces the known Butcher tableaus of Gauss–Legendre and Radau IIA ($s=2,3$). The largest differences are $\max|a-a_{\text{known}}| \le 1.1\times10^{-16}$ and $\max|b-b_{\text{known}}| \le 2.2\times10^{-16}$, i.e. double-precision rounding. The $c$-values from `GaussLegendre` and `GaussRadau` agree with the known values to $1.1\times10^{-16}$. The differences are stored in `results/19.5.2_butcher_check/butcher_check.csv`.
+
+### Convergence-order measurement – Exercises 19.5.1, 19.5.3 and 19.5.5
+
+Same setup as in Exercise 17.4.1: mass-spring system with $m=k=1$, $y(0)=(1,0)$, $T=2\pi$, $N=2^4,\ldots,2^{12}$, error $e(\tau)=\|y_N-y(T)\|$ and order $p=\log_2\big(e(\tau)/e(\tau/2)\big)$. The data is stored in `results/19.5.3_convergence/convergence.csv`.
+
+**Convergence-order plot**
+
+![Runge-Kutta convergence orders](results/19.5.3_convergence/plots/convergence_orders.png)
+
+| Method | Expected order | Measured order (linear fit, error $>10^{-12}$) |
+|---|---:|---:|
+| Explicit $RK_2$ (mid-point) | 2 | 2.0019 |
+| Explicit $RK_4$ (classical) | 4 | 3.9998 |
+| Gauss–Legendre $s=1$ | 2 | 1.9973 |
+| Gauss–Legendre $s=2$ | 4 | 3.9983 |
+| Gauss–Legendre $s=3$ | 6 | 5.9959 |
+| Radau IIA $s=1$ | 1 | 0.9167 |
+| Radau IIA $s=2$ | 3 | 2.9983 |
+| Radau IIA $s=3$ | 5 | 4.9977 |
+
+The measurements confirm order $2s$ for Gauss–Legendre and $2s-1$ for Radau IIA. Radau IIA with $s=1$ is the implicit Euler method and Gauss–Legendre with $s=1$ is the implicit mid-point rule (for this linear problem identical to Crank–Nicolson); their errors and fitted orders are identical to the Implicit Euler and Crank–Nicolson results of Exercise 17.4.1.
+
+For very small time steps (Gauss–Legendre $s=3$ from $N\approx512$, Radau IIA $s=3$ from $N\approx2048$) the error stays at about $10^{-15}$ and the measured orders become meaningless: the error has reached the limit of double-precision arithmetic, and rounding errors (also from the Newton solver) dominate. These points are excluded from the fit.
+
+The errors were verified independently with NumPy, using $y_{n+1}=R(\tau J)y_n$ with the stability matrix $R(Z)=I+(b^T\otimes Z)(I-A\otimes Z)^{-1}(\mathbf 1\otimes I)$; above $10^{-12}$ they agree to all printed digits.
+
+### Gauss points with AutoDiff and Newton's method – Exercise 19.5.4
+
+The Gauss points are the roots of the Legendre polynomial $P_s$ on $[-1,1]$, transformed to $[0,1]$ by $c=(1-x)/2$. $P_s$ and $P_s'$ are evaluated with the Legendre recurrence using `AutoDiff<1>`, and each root is found with Newton's method $x \leftarrow x - P_s(x)/P_s'(x)$ from the initial guess $x_j=\cos\big(\pi\frac{j+3/4}{s+1/2}\big)$. For $s=1,\ldots,5$ the computed points agree with `GaussLegendre` to all digits, after at most 5 Newton iterations (`results/19.5.4_gauss_points/gauss_points.csv`).
+
+### Building and running
+
+```bash
+cmake -S . -B build
+cmake --build build --target task19
+./build/task19
+python3 src/19.5.3_convergence_plot.py
+```
+
+The executable prints the Butcher tableau check, the Gauss points and the convergence tables, and writes the result files to `results/19.5.2_butcher_check/`, `results/19.5.3_convergence/` and `results/19.5.4_gauss_points/`. The plot is saved in `results/19.5.3_convergence/plots/`.

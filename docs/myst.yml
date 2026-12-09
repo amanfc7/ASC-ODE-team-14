@@ -14,6 +14,7 @@ project:
     - file: sites/intro.md
     - file: sites/time_steppers.md
     - file: sites/autodiff.md
+    - file: sites/runge_kutta.md
 
 site:
   template: book-theme

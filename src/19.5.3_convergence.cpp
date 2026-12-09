@@ -1,11 +1,5 @@
-// Exercise 19: Runge-Kutta methods
-//
-// Convergence test on the mass-spring system with m = k = 1, y(0) = (1, 0).
-// We solve up to T = 2*pi, where the exact solution is y(T) = (1, 0).
-// For every method we use N = 2^4, ..., 2^12 time-steps, compute the error
-//   e(tau) = || y_N - y(T) ||
-// and the measured order
-//   p = log2( e(tau) / e(tau/2) ).
+// Exercise 19.5.3 (and 19.5.1, 19.5.5): convergence of Runge-Kutta methods
+
 
 #include <iostream>
 #include <fstream>
@@ -106,17 +100,9 @@ double solveAndGetError(const RKMethod & method,
 }
 
 
-// defined in 19_butcher_check.cpp (exercise: check computeABfromC)
-void runButcherCheck();
-
-
-int main()
+void runConvergenceTest()
 {
-  // part 1: check computeABfromC against the known Butcher tableaus
-  runButcherCheck();
-
-  // part 2: convergence test
-  fs::path results_dir = "results/19_runge_kutta";
+  fs::path results_dir = "results/19.5.3_convergence";
   fs::create_directories(results_dir);
 
   auto rhs = std::make_shared<MassSpring19>(1.0, 1.0);
@@ -125,14 +111,14 @@ int main()
   // list of all methods we test
   std::vector<RKMethod> methods;
 
-  // explicit methods (exercise: ExplicitRungeKutta class)
+  // explicit methods (Exercise 19.5.5: ExplicitRungeKutta class)
   Matrix<> RK2a { { 0, 0 }, { 0.5, 0 } };   // explicit mid-point rule
   Vector<> RK2b { 0, 1 };
   Vector<> RK2c { 0, 0.5 };
   methods.push_back({ "Explicit RK2 (mid-point)", true, RK2a, RK2b, RK2c, 2 });
   methods.push_back({ "Explicit RK4 (classical)", true, RK4a, RK4b, RK4c, 4 });
 
-  // implicit methods (exercise: measure the order of Gauss-Legendre and Radau IIA)
+  // implicit methods (Exercise 19.5.3: order of Gauss-Legendre and Radau IIA)
   for (int s = 1; s <= 3; s++)
     methods.push_back(makeGaussLegendre(s));
   for (int s = 1; s <= 3; s++)
@@ -165,5 +151,5 @@ int main()
     }
   }
 
-  std::cout << "\nResults written to " << (results_dir / "convergence.csv").string() << "\n";
+  std::cout << "\nConvergence results written to " << (results_dir / "convergence.csv").string() << "\n";
 }

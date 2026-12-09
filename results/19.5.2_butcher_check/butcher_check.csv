@@ -1,0 +1,5 @@
+method,max_diff_a,max_diff_b,max_diff_c
+Gauss-Legendre s=2,1.11022e-16,1.11022e-16,0
+Radau IIA s=2,1.11022e-16,1.11022e-16,5.55112e-17
+Gauss-Legendre s=3,1.11022e-16,2.22045e-16,0
+Radau IIA s=3,1.11022e-16,1.11022e-16,1.11022e-16

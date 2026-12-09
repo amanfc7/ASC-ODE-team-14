@@ -128,6 +128,8 @@ namespace ASC_ode
   // sin and cos of doubles must still be found next to the AutoDiff versions
   using std::sin;
   using std::cos;
+  using std::exp;
+  using std::log;
 
   // chain rule
   template <size_t N, typename T = double>

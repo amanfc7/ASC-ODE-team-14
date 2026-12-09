@@ -201,6 +201,8 @@ void printResultsTable(
 }
 
 void runTask1741();
+void runTaskConvergence();
+void runTaskElectricNetwork();
 
 int main()
 {
@@ -266,6 +268,12 @@ int main()
   std::cout << "\nStarting Exercise 17.4.1...\n";
 
   runTask1741();
+
+  std::cout << "\nStarting convergence experiment...\n";
+  runTaskConvergence();
+
+  std::cout << "\nStarting electric network experiment...\n";
+  runTaskElectricNetwork();
 
   return 0;
 }

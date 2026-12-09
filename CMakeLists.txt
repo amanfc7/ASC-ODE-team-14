@@ -17,11 +17,37 @@ target_link_libraries (demo_autodiff PUBLIC nanoblas)
 
 # Task 17.2.2 and 17.4.1: Time-stepping methods
 add_executable(task17
-    src/17.2.2_time_stepping_methods.cpp    
+    src/17.2.2_time_stepping_methods.cpp
     src/17.4.1_implicit_and_crank_nicolson.cpp
+    src/17.4.1_convergence.cpp
+    src/17.4.1_electric_network.cpp
+)
+target_link_libraries(task17 PUBLIC nanoblas)
+
+# Catch2 automated convergence tests
+include(CTest)
+include(FetchContent)
+
+FetchContent_Declare(
+    Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+    GIT_TAG v3.7.1
 )
 
-target_link_libraries(task17 PUBLIC nanoblas)
+FetchContent_MakeAvailable(Catch2)
+
+add_executable(test_convergence
+    tests/test_convergence.cpp
+)
+
+target_link_libraries(test_convergence
+    PRIVATE nanoblas Catch2::Catch2WithMain
+)
+
+add_test(
+    NAME convergence_order_test
+    COMMAND test_convergence
+)
 
 # Task 19: Runge-Kutta methods
 add_executable(task19

@@ -15,6 +15,9 @@ target_link_libraries (test_ode PUBLIC nanoblas)
 add_executable (demo_autodiff demos/demo_autodiff.cpp)
 target_link_libraries (demo_autodiff PUBLIC nanoblas)
 
+add_executable(legendre_poly src/18.5_legendre_poly.cpp)
+add_executable(pendulum src/18.6_pendulum.cpp)
+
 # Task 17.2.2 and 17.4.1: Time-stepping methods
 add_executable(task17
     src/17.2.2_time_stepping_methods.cpp

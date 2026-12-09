@@ -116,7 +116,7 @@ $$
 
 The error is plotted against step size $\tau=4\pi/N$ on logarithmic axes. The plot uses $N=50,100,200,500,1000$; the fitted slopes use the finer points $N=200,500,1000$ to reduce the influence of coarse steps.
 
-![Double-log plot of mass-spring maximum state error versus step size](../../results/convergence_order.png)
+![Double-log plot of mass-spring maximum state error versus step size](../pictures/convergence_orders.png)
 
 | Method | Expected order | Measured order (fit over 200, 500, 1000 steps) |
 |---|---:|---:|

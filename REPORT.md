@@ -202,6 +202,127 @@ ctest --test-dir build --output-on-failure
 
 All four convergence-order tests passed successfully.
 
+### Electric Network – RC Circuit
+
+An electric RC circuit is modelled using a time-dependent voltage source
+
+$$
+U_0(t)=\cos(100\pi t).
+$$
+
+Using Ohm's law, the capacitor equation and Kirchhoff's voltage law, we obtain
+
+$$
+U_c(t)+RC\frac{dU_c(t)}{dt}=U_0(t).
+$$
+
+To transform this equation into autonomous form, we introduce an additional variable
+
+$$
+z(t)=100\pi t,\qquad z'(t)=100\pi.
+$$
+
+The resulting autonomous system is
+
+$$
+\begin{aligned}
+U_c'&=\frac{1}{RC}(\cos(z)-U_c),\\
+z'&=100\pi,
+\end{aligned}
+\qquad U_c(0)=0,\quad z(0)=0.
+$$
+
+The system is solved using Explicit Euler, Implicit Euler and Crank–Nicolson for two parameter sets:
+
+- Circuit 1: $R=1,\ C=1$.
+- Circuit 2: $R=100,\ C=10^{-6}$.
+
+The simulation interval is $0\leq t\leq0.1$ seconds, corresponding to five periods of the voltage source. Six different time-step sizes are considered:
+
+$$
+\tau=0.002,\;0.001,\;0.0005,\;0.0002,\;0.0001,\;0.00005.
+$$
+
+#### Results and plots
+
+The numerical results and final voltage summaries are stored in `results/17.4.1_electric_network/`.
+
+**Circuit 1: $R=1,\ C=1$**
+
+![RC circuit R=1 C=1](results/17.4.1_electric_network/plots/R1_C1.png)
+
+**Circuit 2: $R=100,\ C=10^{-6}$**
+
+![RC circuit R=100 C=1e-6](results/17.4.1_electric_network/plots/R100_C1e-6.png)
+
+For the first parameter set, all three methods remain stable for the tested time steps. Crank–Nicolson provides the best accuracy, followed by Implicit Euler and Explicit Euler. The numerical solutions approach the exact solution as the time step decreases.
+
+For the second parameter set, Explicit Euler becomes unstable for the larger time steps and produces extremely large numerical values. Implicit Euler and Crank–Nicolson remain stable for all tested step sizes. At the smallest step sizes, all three methods give results close to the exact solution.
+
+#### Stability and stiffness analysis
+
+The eigenvalue associated with the capacitor's decay is
+
+$$
+\lambda=-\frac{1}{RC}.
+$$
+
+For the linear test equation, the stability functions of the three methods are
+
+$$
+g_{\mathrm{EE}}(z)=1+z,
+$$
+
+$$
+g_{\mathrm{IE}}(z)=\frac{1}{1-z},
+$$
+
+$$
+g_{\mathrm{CN}}(z)=\frac{1+z/2}{1-z/2},
+$$
+
+where $z=\tau\lambda$.
+
+For Explicit Euler, the stability condition is
+
+$$
+|1+\tau\lambda|\leq1,
+$$
+
+which gives
+
+$$
+\tau\leq2RC.
+$$
+
+For $R=1,\ C=1$, the stability limit is $2$ seconds. All tested time steps are therefore stable.
+
+For $R=100,\ C=10^{-6}$, the stability limit is only
+
+$$
+\tau\leq2\cdot10^{-4}\text{ s}.
+$$
+
+Explicit Euler becomes unstable when the step size exceeds this limit. At the stability boundary, the numerical solution remains bounded but may still be inaccurate.
+
+The second parameter set is therefore stiff. Its time constant is
+
+$$
+RC=10^{-4}\text{ s},
+$$
+
+which is much smaller than the source period
+
+$$
+T_0=\frac{2\pi}{100\pi}=0.02\text{ s}.
+$$
+
+This large difference in time scales explains why Explicit Euler requires very small time steps for the stiff circuit.
+
+Implicit Euler and Crank–Nicolson are both A-stable, so they remain stable for the tested larger step sizes. However, Implicit Euler is also L-stable and strongly damps rapidly decaying components. Crank–Nicolson is not L-stable, so it does not damp these components as strongly for large time steps.
+
+The experiments demonstrate that implicit methods are advantageous for stiff problems, while Crank–Nicolson provides particularly good accuracy for the non-stiff circuit.
+
 ### Summary and conclusion
 
 The experiments demonstrate the influence of the numerical method and time-step size on the accuracy and energy behaviour of the mass-spring system.
@@ -210,7 +331,9 @@ Improved Euler provides a substantial accuracy improvement over Explicit Euler. 
 
 The convergence measurements confirm the expected theoretical orders: first order for Explicit and Implicit Euler, and second order for Improved Euler and Crank–Nicolson. These results are also verified automatically using Catch2.
 
-Overall, Crank–Nicolson gives very good accuracy and energy preservation for this oscillator. Using smaller time steps generally improves the numerical solution.
+The RC circuit experiments demonstrate the importance of stability when solving stiff differential equations. The parameter set $R=100,\ C=10^{-6}$ is stiff because its time constant is much smaller than the source period. Explicit Euler becomes unstable for sufficiently large time steps, whereas Implicit Euler and Crank–Nicolson remain stable.
+
+Overall, Crank–Nicolson gives very good accuracy and energy preservation for the mass-spring oscillator. For the stiff RC circuit, implicit methods are more suitable than Explicit Euler. Using smaller time steps generally improves the numerical solution.
 
 ### Building and running
 
@@ -252,3 +375,11 @@ python3 src/17.4.1_convergence_plot.py
 ```
 
 The figure is saved in `results/17.4.1_convergence/plots/`.
+
+Generate the electric network plots:
+
+```bash
+python3 src/17.4.1_electric_network_plot.py
+```
+
+The two RC circuit figures are saved in `results/17.4.1_electric_network/plots/`.

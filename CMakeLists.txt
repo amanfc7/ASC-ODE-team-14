@@ -20,6 +20,7 @@ add_executable(task17
     src/17.2.2_time_stepping_methods.cpp
     src/17.4.1_implicit_and_crank_nicolson.cpp
     src/17.4.1_convergence.cpp
+    src/17.4.1_electric_network.cpp
 )
 target_link_libraries(task17 PUBLIC nanoblas)
 

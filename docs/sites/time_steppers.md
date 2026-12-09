@@ -81,6 +81,8 @@ The program accepts `explicit`, `improved`, `implicit`, or `crank`, followed by 
 
 The methods were compared on the mass-spring system with $m=k=1$, initial state $(x(0),v(0))=(1,0)$, and final time $T=4\pi$. Its exact solution is $x(t)=\cos(t)$ and $v(t)=-\sin(t)$, with constant energy $E=0.5$. The figures show the current short- and long-time experiments.
 
+Exercise 17.2.2 compares Explicit Euler and Improved Euler. Exercise 17.4.1 compares all four methods. Each exercise runs both $T=4\pi$ and $T=20\pi$ with $N=100,200,500,1000,2000$ time steps. The comparison scripts save position/velocity histories, phase portraits, and final-time convergence plots under the corresponding `results/17.*` directory.
+
 ### Time Evolution
 
 ![Mass-spring time evolution for explicit and improved Euler](../../results/17.2.2_time_stepping_methods/plots/17.2.2_time_evolution_comparison.png)
@@ -91,7 +93,13 @@ The methods were compared on the mass-spring system with $m=k=1$, initial state 
 
 ![Mass-spring phase plots for explicit and improved Euler](../../results/17.2.2_time_stepping_methods/plots/17.2.2_phase_plot_comparison.png)
 
-![Mass-spring phase plots for explicit Euler, implicit Euler, and Crank-Nicolson](../../results/17.4.1_time_stepping_methods/plots/17.4.1_phase_plot_comparison.png)
+![Mass-spring phase plots for all four methods](../../results/17.4.1_time_stepping_methods/plots/17.4.1_phase_plot_comparison.png)
+
+### Convergence Comparisons
+
+![Convergence comparison for explicit and improved Euler](../../results/17.2.2_time_stepping_methods/plots/17.2.2_convergence_comparison.png)
+
+![Convergence comparison for all four time-stepping methods](../../results/17.4.1_time_stepping_methods/plots/17.4.1_convergence_comparison.png)
 
 Energy behavior is summarized by the maximum energy deviations in the results table below; an energy-history plot is not included in the current result set.
 
@@ -143,4 +151,51 @@ Increasing the number of steps reduces the error, but Explicit Euler still shows
 
 ![Long-time position and velocity for explicit Euler, implicit Euler, and Crank-Nicolson](../../results/17.4.1_time_stepping_methods/plots/17.4.1_time_evolution_comparison.png)
 
-The current repository includes these mass-spring comparisons and order measurements. The exercise's Catch2-based automated order test and RC-circuit model are not implemented here.
+## Automated Convergence Tests
+
+The measured convergence order is also checked automatically in [`tests/test_convergence.cpp`](../../tests/test_convergence.cpp). The Catch2 test integrates the mass-spring system to $T=2\pi$, where the exact final state is $(1,0)$, using $N=2048$ and $N=4096$ steps. It computes
+
+$$
+p=\log_2\left(\frac{e(\tau)}{e(\tau/2)}\right),
+$$
+
+and requires $|p-p_{\mathrm{expected}}|\leq0.1$ for each method: order 1 for Explicit Euler and Implicit Euler, and order 2 for Improved Euler and Crank–Nicolson. The test uses a shared `checkConvergenceOrder` template so additional methods can be covered with another test section.
+
+Catch2 is fetched by CMake with `FetchContent`. Configure, build, and run the test with:
+
+```bash
+cmake -S . -B build
+cmake --build build --target test_convergence
+ctest --test-dir build --output-on-failure
+```
+
+## Electric Network: RC Circuit
+
+The RC experiment models a series resistor and capacitor driven by $U_0(t)=\cos(100\pi t)$. With $U_R=RI$, $I=C\,dU_c/dt$, and $U_R+U_c=U_0$, the capacitor voltage satisfies
+
+$$
+\frac{dU_c}{dt}=\frac{\cos(100\pi t)-U_c}{RC}.
+$$
+
+To express the time-dependent source as an autonomous system, introduce its phase $z(t)=100\pi t$:
+
+$$
+\begin{aligned}
+U_c'&=\frac{\cos(z)-U_c}{RC}, & U_c(0)&=0,\\
+z'&=100\pi, & z(0)&=0.
+\end{aligned}
+$$
+
+Explicit Euler, Implicit Euler, and Crank–Nicolson are tested for two circuits, over $0\leq t\leq0.1$ seconds (five source periods), with $\tau=0.002,0.001,0.0005,0.0002,0.0001,0.00005$ seconds. The voltage histories and summary CSV files are in `results/17.4.1_electric_network/`.
+
+![RC circuit response for R=1 and C=1](../../results/17.4.1_electric_network/plots/R1_C1.png)
+
+![RC circuit response for R=100 and C=1e-6](../../results/17.4.1_electric_network/plots/R100_C1e-6.png)
+
+For $R=1$, $C=1$, all tested steps are stable; Crank–Nicolson is most accurate, followed by Implicit Euler and Explicit Euler. For $R=100$, $C=10^{-6}$, Explicit Euler is unstable at the larger steps, while both implicit methods remain stable over the tested range.
+
+The decay eigenvalue is $\lambda=-1/(RC)$. For Explicit Euler, stability requires $|1+\tau\lambda|\leq1$, or $\tau\leq2RC$. This limit is 2 seconds for the first circuit and $2\cdot10^{-4}$ seconds for the second. The latter is stiff: its time constant $RC=10^{-4}$ seconds is much smaller than the source period $T_0=0.02$ seconds. Implicit Euler and Crank–Nicolson are A-stable; Implicit Euler is also L-stable and more strongly damps rapidly decaying components, while Crank–Nicolson is not L-stable.
+
+## Summary
+
+The experiments illustrate how method order, stability, and numerical damping affect ODE solutions. Improved Euler increases accuracy over Explicit Euler on the oscillator, Implicit Euler damps its energy, and Crank–Nicolson preserves the oscillator's energy particularly well. For the stiff RC case, the implicit methods remain stable at step sizes that make Explicit Euler unstable.

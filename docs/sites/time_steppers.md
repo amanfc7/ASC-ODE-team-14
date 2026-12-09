@@ -108,24 +108,25 @@ Explicit Euler increases the oscillator's energy, whereas implicit Euler damps i
 
 ## Convergence Order
 
-For each step count $N$, the maximum state error is measured at the output times:
+For each step count $N$, the final-state error is measured against the exact solution at $T=4\pi$:
 
 $$
-E_N=\max_i\sqrt{\left(x_i-\cos(t_i)\right)^2+\left(v_i+\sin(t_i)\right)^2}.
+E_N=\left\|y_N-y(T)\right\|_2
+=\sqrt{\left(x_N-\cos(T)\right)^2+\left(v_N+\sin(T)\right)^2}.
 $$
 
-The error is plotted against step size $\tau=4\pi/N$ on logarithmic axes. The plot uses $N=50,100,200,500,1000$; the fitted slopes use the finer points $N=200,500,1000$ to reduce the influence of coarse steps.
+The error is plotted against step size $\tau$ on logarithmic axes using the exercise data for $N=16,32,64,128,256,512,1024,2048,4096$. A least-squares fit of $\log(E_N)$ against $\log(\tau)$ over all these points gives the measured orders below.
 
-![Double-log plot of mass-spring maximum state error versus step size](../pictures/convergence_orders.png)
+![Double-log plot of mass-spring maximum state error versus step size](../../results/17.4.1_convergence/plots/convergence_orders.png)
 
-| Method | Expected order | Measured order (fit over 200, 500, 1000 steps) |
+| Method | Expected order | Measured order (fit over $N=16$ to $4096$) |
 |---|---:|---:|
-| Explicit Euler | 1 | 1.103 |
-| Improved Euler | 2 | 1.936 |
-| Implicit Euler | 1 | 0.904 |
-| Crank–Nicolson | 2 | 1.867 |
+| Explicit Euler | 1 | 1.086 |
+| Improved Euler | 2 | 2.002 |
+| Implicit Euler | 1 | 0.917 |
+| Crank–Nicolson | 2 | 1.997 |
 
-The fitted slopes are close to the theoretical orders. The remaining deviation is consistent with finite step sizes and the limited decimal precision of the saved trajectories. Recreate the plot and printed slopes with `uv run demos/plot_convergence.py`; the script reads the result files in `results/`.
+The fitted slopes are close to the theoretical orders. Recreate the plot and printed slopes from the exercise CSV with `uv run src/17.4.1_convergence_plot.py`.
 
 ### Long-time Explicit Euler
 

@@ -1,8 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <numbers>
-#include <memory>
-#include <string>
+
 #include <nonlinfunc.hpp>
 #include <timestepper.hpp>
 
@@ -36,71 +35,27 @@ public:
 };
 
 
-
-int main(int argc, char* argv[])
+int main()
 {
-  // Usage: ./build/test_ode METHOD STEPS OUTPUT_FILE [END_TIME]
-  // Example: ./build/test_ode improved 100 results/improved_100.txt
+  double tend = 4*std::numbers::pi;
+  int steps = 100;
+  double tau = tend/steps;
 
-  std::string method = (argc > 1) ? argv[1] : "explicit";
-  int steps = (argc > 2) ? std::stoi(argv[2]) : 100;
-  std::string filename = (argc > 3) ? argv[3] : "output_test_ode.txt";
-
-  if (steps <= 0)
-  {
-    std::cerr << "Number of steps must be positive.\n";
-    return 1;
-  }
-
-  double tend = (argc > 4)
-    ? std::stod(argv[4])
-    : 4 * std::numbers::pi;
-
-  if (tend <= 0)
-  {
-    std::cerr << "End time must be positive.\n";
-    return 1;
-  }
-  double tau = tend / steps;
-
-  Vector<> y = { 1, 0 };
+  Vector<> y = { 1, 0 };  // initializer list
   auto rhs = std::make_shared<MassSpring>(1.0, 1.0);
+  
+  ExplicitEuler stepper(rhs);
+  // ImplicitEuler stepper(rhs);
 
-  std::unique_ptr<TimeStepper> stepper;
-
-  if (method == "explicit")
-    stepper = std::make_unique<ExplicitEuler>(rhs);
-  else if (method == "improved")
-    stepper = std::make_unique<ImprovedEuler>(rhs);
-  else if (method == "implicit")
-    stepper = std::make_unique<ImplicitEuler>(rhs);
-  else if (method == "crank")
-    stepper = std::make_unique<CrankNicolson>(rhs);
-  else
-  {
-    std::cerr << "Unknown method: " << method << "\n";
-    return 1;
-  }
-
-  std::ofstream outfile(filename);
-  if (!outfile)
-  {
-    std::cerr << "Could not open output file: " << filename << "\n";
-    return 1;
-  }
-
-  outfile << 0.0 << " " << y(0) << " " << y(1) << "\n";
+  std::ofstream outfile ("output_test_ode.txt");
+  std::cout << 0.0 << "  " << y(0) << " " << y(1) << std::endl;
+  outfile << 0.0 << "  " << y(0) << " " << y(1) << std::endl;
 
   for (int i = 0; i < steps; i++)
   {
-    stepper->doStep(tau, y);
+     stepper.doStep(tau, y);
 
-    double t = (i + 1) * tau;
-    outfile << t << " " << y(0) << " " << y(1) << "\n";
+     std::cout << (i+1) * tau << "  " << y(0) << " " << y(1) << std::endl;
+     outfile << (i+1) * tau << "  " << y(0) << " " << y(1) << std::endl;
   }
-
-  std::cout << "Method: " << method
-            << ", steps: " << steps
-            << ", tau: " << tau
-            << "\nResults saved to " << filename << "\n";
 }

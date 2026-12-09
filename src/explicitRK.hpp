@@ -1,6 +1,8 @@
 #ifndef EXPLICITRK_HPP
 #define EXPLICITRK_HPP
 
+#include <stdexcept>
+
 #include "timestepper.hpp"
 
 namespace ASC_ode
@@ -28,7 +30,14 @@ namespace ASC_ode
       : TimeStepper(rhs), m_a(a), m_b(b), m_c(c),
         m_stages(c.size()), m_n(rhs->dimX()),
         m_k(m_stages*m_n), m_ytmp(m_n)
-    {}
+    {
+      // an explicit method needs a strictly lower triangular matrix a:
+      // all entries on and above the diagonal must be zero
+      for (int j = 0; j < m_stages; j++)
+        for (int l = j; l < m_stages; l++)
+          if (m_a(j, l) != 0.0)
+            throw std::invalid_argument("ExplicitRungeKutta: matrix a is not strictly lower triangular");
+    }
 
     void doStep(double tau, VectorView<double> y) override
     {

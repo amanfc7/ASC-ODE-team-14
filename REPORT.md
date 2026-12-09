@@ -427,19 +427,54 @@ The method is defined by its Butcher tableau $(a,b,c)$. The implicit Runge–Kut
 
 ### Implemented and tested
 
-- **19.5.1 Comparison of Runge–Kutta methods** – all methods are compared by their errors in the convergence experiment of 19.5.3.
+- **19.5.1 Comparison of Runge–Kutta methods** (`src/19.5.1_compare_methods.cpp`) – Gauss–Legendre and Radau IIA ($s=1,2,3$) and explicit $RK_4$ on the mass-spring system, the RC circuit of Exercise 17.4.1 (non-stiff and stiff) and the pendulum of Exercise 18.6.
 - **19.5.2 Check of `computeABfromC`** (`src/19.5.2_butcher_check.cpp`) for Gauss–Legendre and Radau IIA with $s=2,3$.
 - **19.5.3 Convergence orders** (`src/19.5.3_convergence.cpp`) of Gauss–Legendre and Radau IIA with $s=1,2,3$, and of explicit $RK_2$ and $RK_4$.
 - **19.5.4 Gauss points** (`src/19.5.4_gauss_points.cpp`) computed with the Legendre recurrence, `AutoDiff` (Exercise 18.5) and Newton's method.
-- **19.5.5 `ExplicitRungeKutta`** (`src/explicitRK.hpp`) – explicit Runge–Kutta method for an arbitrary Butcher tableau with strictly lower triangular $a$. The stages are computed one after the other, without Newton's method. It has the same constructor as `ImplicitRungeKutta`. The classical $RK_4$ tableau is provided as `RK4a`, `RK4b`, `RK4c`; its order 4 is verified in 19.5.3.
+- **19.5.5 `ExplicitRungeKutta`** (`src/explicitRK.hpp`) – explicit Runge–Kutta method for an arbitrary Butcher tableau with strictly lower triangular $a$ (checked in the constructor, otherwise `std::invalid_argument` is thrown). The stages are computed one after the other, without Newton's method. It has the same constructor as `ImplicitRungeKutta`. The classical $RK_4$ tableau is provided as `RK4a`, `RK4b`, `RK4c`; its order 4 is verified in 19.5.3.
 
 All parts are run by one executable, `task19` (`src/19.5_runge_kutta_main.cpp`).
+
+### Comparison of the methods – Exercise 19.5.1
+
+**RC circuit** (model of Exercise 17.4.1, $T=0.1$, $N=50,\dots,2000$). The exact solution is
+$U_C(t)=\big(k^2\cos(\omega t)+k\omega\sin(\omega t)-k^2e^{-kt}\big)/(k^2+\omega^2)$ with $k=1/(RC)$, $\omega=100\pi$.
+
+![RC circuit errors](results/19.5.1_compare_methods/plots/rc_circuit_error.png)
+
+![Stiff RC circuit, N = 50](results/19.5.1_compare_methods/plots/rc_circuit_stiff_N50.png)
+
+| Method ($N=50$) | non-stiff: final error | stiff: final error | stiff: max. error |
+|---|---:|---:|---:|
+| Explicit $RK_4$ | $1.6\times10^{-10}$ | unstable ($10^{187}$) | – |
+| Gauss–Legendre $s=1$ | $1.6\times10^{-8}$ | $5.1\times10^{-2}$ | $9.0\times10^{-1}$ |
+| Gauss–Legendre $s=2$ | $1.1\times10^{-10}$ | $6.0\times10^{-3}$ | $5.5\times10^{-1}$ |
+| Gauss–Legendre $s=3$ | $1.5\times10^{-13}$ | $1.4\times10^{-4}$ | $3.0\times10^{-1}$ |
+| Radau IIA $s=1$ | $9.5\times10^{-5}$ | $9.3\times10^{-3}$ | $5.6\times10^{-2}$ |
+| Radau IIA $s=2$ | $3.5\times10^{-7}$ | $2.6\times10^{-4}$ | $7.0\times10^{-2}$ |
+| Radau IIA $s=3$ | $4.2\times10^{-10}$ | $6.2\times10^{-5}$ | $6.3\times10^{-2}$ |
+
+For the non-stiff circuit the accuracy follows the order of the methods. For the stiff circuit ($\tau k=20$ at $N=50$), explicit $RK_4$ is unstable up to $N=200$ ($\tau\lambda$ outside its stability domain, which ends at about $-2.79$ on the negative real axis). All implicit methods are $A$-stable, but Gauss–Legendre is not $L$-stable: its stability function satisfies $|R(z)|\to1$ for $z\to-\infty$ (e.g. $R(-20)=-0.818$ for $s=1$), so the fast transient is damped slowly and oscillates. Radau IIA is $L$-stable ($R(-20)=0.048$ for $s=1$), so the transient is damped within one or two steps, and its maximum error is 5 to 16 times smaller.
+
+**Pendulum** (model of Exercise 18.6, $l=1$, $g=9.81$, $\alpha_0=\pi/4$, $T=100$, $\tau=0.1$), energy $E=\tfrac12\alpha'^2-\tfrac{g}{l}\cos\alpha$:
+
+![Pendulum energy error](results/19.5.1_compare_methods/plots/pendulum_energy.png)
+
+| Method | max. $\lvert E(t)-E(0)\rvert$ |
+|---|---:|
+| Explicit $RK_4$ | $3.0\times10^{-2}$ |
+| Gauss–Legendre $s=1,2,3$ | $3.3\times10^{-3}$, $1.6\times10^{-5}$, $3.2\times10^{-8}$ |
+| Radau IIA $s=1,2,3$ | $2.87$, $5.8\times10^{-1}$, $6.2\times10^{-4}$ |
+
+The energy error of the Gauss–Legendre methods stays bounded (they are symplectic), whereas Radau IIA and $RK_4$ lose energy steadily (numerical damping); with Radau IIA $s=1$ the pendulum comes to rest.
+
+The RC-circuit errors were also checked with the exact solution and an independent NumPy calculation of the Runge–Kutta steps; they agree to all printed digits. All data is stored in `results/19.5.1_compare_methods/`.
 
 ### Check of `computeABfromC` – Exercise 19.5.2
 
 Given only the $c$-values, `computeABfromC` reproduces the known Butcher tableaus of Gauss–Legendre and Radau IIA ($s=2,3$). The largest differences are $\max|a-a_{\text{known}}| \le 1.1\times10^{-16}$ and $\max|b-b_{\text{known}}| \le 2.2\times10^{-16}$, i.e. double-precision rounding. The $c$-values from `GaussLegendre` and `GaussRadau` agree with the known values to $1.1\times10^{-16}$. The differences are stored in `results/19.5.2_butcher_check/butcher_check.csv`.
 
-### Convergence-order measurement – Exercises 19.5.1, 19.5.3 and 19.5.5
+### Convergence-order measurement – Exercises 19.5.3 and 19.5.5
 
 Same setup as in Exercise 17.4.1: mass-spring system with $m=k=1$, $y(0)=(1,0)$, $T=2\pi$, $N=2^4,\ldots,2^{12}$, error $e(\tau)=\|y_N-y(T)\|$ and order $p=\log_2\big(e(\tau)/e(\tau/2)\big)$. The data is stored in `results/19.5.3_convergence/convergence.csv`.
 
@@ -475,6 +510,7 @@ cmake -S . -B build
 cmake --build build --target task19
 ./build/task19
 python3 src/19.5.3_convergence_plot.py
+python3 src/19.5.1_compare_methods_plot.py
 ```
 
-The executable prints the Butcher tableau check, the Gauss points and the convergence tables, and writes the result files to `results/19.5.2_butcher_check/`, `results/19.5.3_convergence/` and `results/19.5.4_gauss_points/`. The plot is saved in `results/19.5.3_convergence/plots/`.
+The executable prints the Butcher tableau check, the Gauss points and the convergence tables, and the comparison of 19.5.1, and writes the result files to `results/19.5.1_compare_methods/`, `results/19.5.2_butcher_check/`, `results/19.5.3_convergence/` and `results/19.5.4_gauss_points/`. The plot is saved in `results/19.5.3_convergence/plots/`.

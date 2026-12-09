@@ -55,6 +55,7 @@ add_test(
 # Task 19.5: Runge-Kutta methods
 add_executable(task19
     src/19.5_runge_kutta_main.cpp
+    src/19.5.1_compare_methods.cpp
     src/19.5.2_butcher_check.cpp
     src/19.5.3_convergence.cpp
     src/19.5.4_gauss_points.cpp

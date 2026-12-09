@@ -27,15 +27,73 @@ cmake -S . -B build
 cmake --build build --target task19
 ./build/task19
 python3 src/19.5.3_convergence_plot.py
+python3 src/19.5.1_compare_methods_plot.py
 ```
 
-The results of each exercise are written to their own folder: `results/19.5.2_butcher_check/`, `results/19.5.3_convergence/` (with the plot in `plots/`) and `results/19.5.4_gauss_points/`.
+The results of each exercise are written to their own folder: `results/19.5.1_compare_methods/` (with plots in `plots/`), `results/19.5.2_butcher_check/`, `results/19.5.3_convergence/` (with the plot in `plots/`) and `results/19.5.4_gauss_points/`.
 
 ## 19.5 Exercises
 
 ### 19.5.1 Trying out and comparing Runge-Kutta methods
 
-All methods (explicit $RK_2$ and $RK_4$, Gauss-Legendre and Radau IIA with $s=1,2,3$) were run on the mass-spring system and compared by their final error for the same step sizes. The comparison is shown in the convergence plot and table of 19.5.3. For a given step size, the higher-order methods are much more accurate: at $N=64$ steps the error is $2.6\times10^{-1}$ for Radau IIA $s=1$, $1.0\times10^{-2}$ for $RK_2$, $4.9\times10^{-6}$ for $RK_4$, and $5.6\times10^{-11}$ for Gauss-Legendre $s=3$. Among methods of the same order, the implicit Gauss-Legendre $s=2$ is about 6 times more accurate than the explicit $RK_4$ ($8.1\times10^{-7}$ vs. $4.9\times10^{-6}$ at $N=64$), but each step needs a Newton solve.
+The implicit Runge-Kutta methods that are already implemented (`ImplicitRungeKutta` with Gauss-Legendre and Radau IIA tableaus, $s=1,2,3$ stages) were compared on the examples of the previous chapters, together with our explicit $RK_4$ (19.5.5) as reference ([`src/19.5.1_compare_methods.cpp`](../../src/19.5.1_compare_methods.cpp), results in `results/19.5.1_compare_methods/`):
+
+1. **Mass-spring system** (Chapter 17): see the convergence experiment in 19.5.3. All methods are stable; they differ only in accuracy. At $N=64$ steps the error is $2.6\times10^{-1}$ for Radau IIA $s=1$, $4.9\times10^{-6}$ for $RK_4$, $8.1\times10^{-7}$ for Gauss-Legendre $s=2$ and $5.6\times10^{-11}$ for Gauss-Legendre $s=3$.
+2. **RC circuit** (Exercise 17.4.1, same autonomous model, $T=0.1$, $N=50,\dots,2000$), non-stiff ($R=C=1$) and stiff ($R=100$, $C=10^{-6}$). With $k=1/(RC)$ and $\omega=100\pi$ the exact solution is
+   $$
+   U_C(t)=\frac{k^2\cos(\omega t)+k\,\omega\sin(\omega t)-k^2 e^{-kt}}{k^2+\omega^2}.
+   $$
+3. **Pendulum** (Exercise 18.6, $l=1$, $g=9.81$, $\alpha_0=\pi/4$, $\alpha_0'=0$), integrated up to $T=100$ (about 48 oscillations) with $\tau=0.1$. The energy $E=\tfrac12\alpha'^2-\tfrac{g}{l}\cos\alpha$ is constant for the exact solution.
+
+#### RC circuit
+
+![Final error of the RC circuit for both parameter sets](../../results/19.5.1_compare_methods/plots/rc_circuit_error.png)
+
+Errors for $N=50$ ($\tau=0.002$; in the stiff case $\tau k=20$):
+
+| Method | non-stiff: final error | stiff: final error | stiff: max. error over all steps |
+|---|---:|---:|---:|
+| Explicit $RK_4$ | $1.6\times10^{-10}$ | $1.2\times10^{187}$ (unstable) | – |
+| Gauss-Legendre $s=1$ | $1.6\times10^{-8}$ | $5.1\times10^{-2}$ | $9.0\times10^{-1}$ |
+| Gauss-Legendre $s=2$ | $1.1\times10^{-10}$ | $6.0\times10^{-3}$ | $5.5\times10^{-1}$ |
+| Gauss-Legendre $s=3$ | $1.5\times10^{-13}$ | $1.4\times10^{-4}$ | $3.0\times10^{-1}$ |
+| Radau IIA $s=1$ | $9.5\times10^{-5}$ | $9.3\times10^{-3}$ | $5.6\times10^{-2}$ |
+| Radau IIA $s=2$ | $3.5\times10^{-7}$ | $2.6\times10^{-4}$ | $7.0\times10^{-2}$ |
+| Radau IIA $s=3$ | $4.2\times10^{-10}$ | $6.2\times10^{-5}$ | $6.3\times10^{-2}$ |
+
+- **Non-stiff circuit:** all methods are stable, and the accuracy follows the order: Gauss-Legendre $s=3$ (order 6) is the most accurate, Radau IIA $s=1$ (order 1) the least.
+- **Stiff circuit, explicit $RK_4$:** unstable for $N=50,100,200$ (errors up to $10^{246}$), stable from $N=500$. The stability domain of $RK_4$ on the negative real axis ends at about $-2.79$, and $\tau\lambda=-\tau k=-20,-10,-5$ lies outside, while $-2$ ($N=500$) lies inside. No explicit method is $A$-stable.
+- **Stiff circuit, Gauss-Legendre vs. Radau IIA:** all implicit methods stay stable ($A$-stable), but with large steps they treat the fast transient $e^{-kt}$ very differently. For the test equation $y'=\lambda y$ one step multiplies the solution by the stability function $R(z)$, $z=\tau\lambda$. For $z=-20$:
+
+  | Method | $R(z)$ | $R(-20)$ |
+  |---|---|---:|
+  | Gauss-Legendre $s=1$ | $\dfrac{1+z/2}{1-z/2}$ | $-0.818$ |
+  | Gauss-Legendre $s=2$ | $\dfrac{1+z/2+z^2/12}{1-z/2+z^2/12}$ | $0.549$ |
+  | Radau IIA $s=1$ | $\dfrac{1}{1-z}$ | $0.048$ |
+  | Radau IIA $s=2$ | $\dfrac{1+z/3}{1-2z/3+z^2/6}$ | $-0.070$ |
+
+  For Gauss-Legendre $|R(z)|\to1$ for $z\to-\infty$, so the fast transient is damped only slowly and Gauss-Legendre $s=1$ even oscillates (sign change). Radau IIA is $L$-stable, $R(z)\to0$, so the transient is damped within one or two steps. This is why the maximum error over all steps is 5 to 16 times larger for Gauss-Legendre than for Radau IIA, although Gauss-Legendre has the higher order:
+
+![Stiff RC circuit with large steps](../../results/19.5.1_compare_methods/plots/rc_circuit_stiff_N50.png)
+
+#### Pendulum
+
+![Energy error of the pendulum over time](../../results/19.5.1_compare_methods/plots/pendulum_energy.png)
+
+| Method | max. $\lvert E(t)-E(0)\rvert$ over $[0,100]$ | $E(100)-E(0)$ |
+|---|---:|---:|
+| Explicit $RK_4$ | $3.0\times10^{-2}$ | $-3.0\times10^{-2}$ |
+| Gauss-Legendre $s=1$ | $3.3\times10^{-3}$ | $5.8\times10^{-4}$ |
+| Gauss-Legendre $s=2$ | $1.6\times10^{-5}$ | $7.0\times10^{-6}$ |
+| Gauss-Legendre $s=3$ | $3.2\times10^{-8}$ | $-1.5\times10^{-8}$ |
+| Radau IIA $s=1$ | $2.87$ | $-2.87$ |
+| Radau IIA $s=2$ | $5.8\times10^{-1}$ | $-5.8\times10^{-1}$ |
+| Radau IIA $s=3$ | $6.2\times10^{-4}$ | $-6.2\times10^{-4}$ |
+
+For the Gauss-Legendre methods the energy error stays bounded and only oscillates; it does not grow over time. Gauss-Legendre methods are symplectic, they preserve the structure of mechanical systems. Radau IIA and $RK_4$ lose energy steadily (numerical damping). With Radau IIA $s=1$ (implicit Euler) the pendulum comes to rest: the energy drops from $E_0=-9.81\cos(\pi/4)=-6.94$ to the minimum $-9.81$.
+
+**Summary of the comparison:** for non-stiff problems the order decides the accuracy; for stiff problems explicit methods need very small steps, and Radau IIA ($L$-stable) damps fast transients best; for mechanical problems over long times Gauss-Legendre methods keep the energy best.
+
 
 ### 19.5.2 Checking `computeABfromC`
 
@@ -97,7 +155,7 @@ Two consistency checks with Task 17: Radau IIA with $s=1$ ($c=a=b=1$) is the imp
 
 **Very small time steps.** For Gauss-Legendre $s=3$ from $N\approx512$ and for Radau IIA $s=3$ from $N\approx2048$, the error stops decreasing and stays at about $10^{-15}$; the measured "orders" then jump randomly (e.g. $2.5$, $0.7$, $-1.9$). The error of the method has become smaller than the rounding errors of double-precision arithmetic (about 16 digits) and of the Newton solver. Smaller steps cannot improve the result any more; they only add more rounding errors. These points are excluded from the fit.
 
-**Verification.** The errors were checked independently: for the linear problem $y'=Jy$ one RK step is $y_{n+1}=R(\tau J)\,y_n$ with $R(Z)=I+(b^T\otimes Z)(I-A\otimes Z)^{-1}(\mathbf 1\otimes I)$, which we evaluated with NumPy from the exact tableaus. Above $10^{-12}$ the errors agree to all printed digits. They also agree with the published results of other teams that use the same setup.
+**Verification.** The errors were checked independently: for the linear problem $y'=Jy$ one RK step is $y_{n+1}=R(\tau J)\,y_n$ with $R(Z)=I+(b^T\otimes Z)(I-A\otimes Z)^{-1}(\mathbf 1\otimes I)$, which we evaluated with NumPy from the exact tableaus. Above $10^{-12}$ the errors agree to all printed digits.
 
 ### 19.5.4 Computing the Gauss points
 
@@ -163,3 +221,5 @@ void doStep(double tau, VectorView<double> y) override
 ```
 
 All stage slopes are stored in one vector `m_k` of length $s \cdot d$; `m_k.range(j*m_n, (j+1)*m_n)` is the slope $k^j$. The inner loop runs only over $l<j$, which is exactly the strictly lower triangular structure. The Butcher tableau of the classical $RK_4$ method is provided as `RK4a`, `RK4b`, `RK4c`.
+
+The constructor checks that $a$ is strictly lower triangular and throws `std::invalid_argument` otherwise (e.g. for the Gauss-Legendre tableau). That both classes are exchangeable is used in 19.5.1 and 19.5.3: both are created behind the same pointer type `std::unique_ptr<TimeStepper>`, depending only on the tableau. The order of $RK_4$ is verified with the convergence test in 19.5.3: measured order $4.000$ (fit $3.9998$).

@@ -210,10 +210,37 @@ $$
 U_0(t)=\cos(100\pi t).
 $$
 
-Using Ohm's law, the capacitor equation and Kirchhoff's voltage law, we obtain
+According to Ohm's law, the voltage across the resistor is
 
 $$
-U_c(t)+RC\frac{dU_c(t)}{dt}=U_0(t).
+U_R(t)=RI(t).
+$$
+
+For the capacitor, the current is given by
+
+$$
+I(t)=C\frac{dU_c(t)}{dt}.
+$$
+
+Kirchhoff's current law implies a constant current along the series circuit, and Kirchhoff's voltage law gives
+
+$$
+U_R(t)+U_c(t)=U_0(t).
+$$
+
+Substituting the resistor and capacitor equations yields
+
+$$
+RC\frac{dU_c(t)}{dt}+U_c(t)=U_0(t).
+$$
+
+For the given voltage source, the resulting ODE is
+
+$$
+\boxed{
+\frac{dU_c}{dt}
+=\frac{\cos(100\pi t)-U_c}{RC}
+}.
 $$
 
 To transform this equation into autonomous form, we introduce an additional variable
@@ -245,7 +272,10 @@ $$
 
 #### Results and plots
 
-The numerical results and final voltage summaries are stored in `results/17.4.1_electric_network/`.
+The numerical results and final voltage summaries are stored in `results/17.4.1_electric_network/`, in the following files:
+
+- `electric_network_results.csv`
+- `electric_network_summary.csv`
 
 **Circuit 1: $R=1,\ C=1$**
 

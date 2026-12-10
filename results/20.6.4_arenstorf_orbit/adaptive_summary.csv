@@ -1,0 +1,2 @@
+method,tolerance,final_time,final_x1,final_x2,position_error_km,accepted_steps,rejected_steps
+BogackiShampine32,9.9999999999999995e-07,17.065216599999999,0.99400006132594054,6.884991259521468e-08,0.059871587388328457,32455,4

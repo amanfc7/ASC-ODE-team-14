@@ -92,3 +92,9 @@ add_executable(task20_6_3
     src/20.6.3_step_size_control.cpp
 )
 target_link_libraries(task20_6_3 PUBLIC nanoblas)
+
+# Task 20.6.4: Arenstorf orbit with adaptive step-size control
+add_executable(task20_6_4
+    src/20.6.4_arenstorf_orbit.cpp
+)
+target_link_libraries(task20_6_4 PUBLIC nanoblas)

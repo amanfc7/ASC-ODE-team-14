@@ -1,4 +1,4 @@
-# 20.6 - Automatic Step-Size Control
+# 20 Automatic Step-Size Control
 
 This part implements an adaptive ODE solver and tests its behaviour using the mass-spring system, the Bogacki–Shampine embedded Runge–Kutta pair, the Arenstorf orbit and the Oregonator chemical reaction system.
 

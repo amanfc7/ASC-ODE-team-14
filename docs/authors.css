@@ -1,0 +1,24 @@
+/* Display team email addresses as visible text in the MyST author section. */
+.myst-fm-author-icon-email {
+  display: none;
+}
+
+.myst-fm-author-icon-link[href="mailto:e12333472@student.tuwien.ac.at"]::after {
+  content: "(e12333472@student.tuwien.ac.at)";
+  margin-left: 0.25rem;
+}
+
+.myst-fm-author-icon-link[href="mailto:e12436439@student.tuwien.ac.at"]::after {
+  content: "(e12436439@student.tuwien.ac.at)";
+  margin-left: 0.25rem;
+}
+
+.myst-fm-author-icon-link[href="mailto:e12347493@student.tuwien.ac.at"]::after {
+  content: "(e12347493@student.tuwien.ac.at)";
+  margin-left: 0.25rem;
+}
+
+.myst-fm-author-icon-link[href="mailto:e12537785@student.tuwien.ac.at"]::after {
+  content: "(e12537785@student.tuwien.ac.at)";
+  margin-left: 0.25rem;
+}

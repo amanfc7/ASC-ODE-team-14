@@ -6,16 +6,16 @@ project:
   authors:
     - name: Aman Bhardwaj
       email: e12333472@student.tuwien.ac.at
-      affiliation: Team 14, 2026W
+      corresponding: true
     - name: Muskan Sodhi
       email: e12436439@student.tuwien.ac.at
-      affiliation: Team 14, 2026W
+      corresponding: true
     - name: Sanket Undre
       email: e12347493@student.tuwien.ac.at
-      affiliation: Team 14, 2026W
+      corresponding: true
     - name: Yash Thakre
       email: e12537785@student.tuwien.ac.at
-      affiliation: Team 14, 2026W
+      corresponding: true
 
   github: https://github.com/TUWien-ASC/ASC-ODE   # change to your fork
   toc:
@@ -29,3 +29,6 @@ site:
   template: book-theme
   options:
     logo: ASC_Logo_transparent_300ppi_RGB.png
+    hide_title_block: false
+    hide_authors: false
+    style: authors.css

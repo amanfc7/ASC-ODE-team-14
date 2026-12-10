@@ -149,7 +149,7 @@ The final-time error decreases as the requested tolerance is reduced. Each tenfo
 
 **Final-time error versus requested tolerance**
 
-![Adaptive step-size control: Error vs tolerance](results/20.6.3_step_size_control/error_vs_tolerance.png)
+![Adaptive step-size control: Error vs tolerance](../../results/20.6.3_step_size_control/error_vs_tolerance.png)
 
 The plot uses logarithmic axes and includes a reference line proportional to the requested tolerance.
 
@@ -262,11 +262,11 @@ The error values are measured relative to the numerical reference solution, rath
 
 **Orbit trajectory**
 
-![Arenstorf orbit trajectory](results/20.6.4_arenstorf_orbit/plots/arenstorf_orbit.png)
+![Arenstorf orbit trajectory](../../results/20.6.4_arenstorf_orbit/plots/arenstorf_orbit.png)
 
 **Adaptive time-step size over time**
 
-![Adaptive time-step size over time](results/20.6.4_arenstorf_orbit/plots/timestep_over_time.png)
+![Adaptive time-step size over time](../../results/20.6.4_arenstorf_orbit/plots/timestep_over_time.png)
 
 1. **Orbit trajectory:** plots $x_1(t)$ against $x_2(t)$, showing the spacecraft's trajectory in the rotating coordinate system. The start and end points are marked.
 2. **Adaptive time-step history:** plots the accepted time step $\tau$ against time $t$, showing how the solver changes the step size in response to the dynamics.
@@ -385,7 +385,7 @@ The close agreement of the final concentrations indicates that both methods prod
 
 The concentrations are plotted on a logarithmic vertical scale to show variables with very different magnitudes.
 
-![Oregonator concentrations: explicit and implicit methods](results/20.6.5_oregonator/plots/concentrations.png)
+![Oregonator concentrations: explicit and implicit methods](../../results/20.6.5_oregonator/plots/concentrations.png)
 
 The plot shows the evolution of all five concentrations for both numerical methods. The observed concentration behaviour is:
 

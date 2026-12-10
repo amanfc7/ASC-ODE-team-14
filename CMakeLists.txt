@@ -86,3 +86,9 @@ add_executable(task20_6_2
     src/20.6.2_bogacki_shampine.cpp
 )
 target_link_libraries(task20_6_2 PUBLIC nanoblas)
+
+# Task 20.6.3: Test adaptive step-size control
+add_executable(task20_6_3
+    src/20.6.3_step_size_control.cpp
+)
+target_link_libraries(task20_6_3 PUBLIC nanoblas)

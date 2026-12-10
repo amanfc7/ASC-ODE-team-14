@@ -35,7 +35,7 @@ for (int i = 0; i < steps; i++)
 
 The result of this simulation in phase space is shown here:
 
-```{image} ../pictures/massspring_phase.png
+```{image} pictures/massspring_phase.png
 :width: 50%
 :align: center
 ```
@@ -58,7 +58,12 @@ To configure and build some tests do
     cd build
     cmake ..
     make
+    
+
+## Available time-stepping methods are
+...
 
 
 
 
+   

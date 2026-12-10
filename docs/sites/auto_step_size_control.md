@@ -325,25 +325,18 @@ $$
 
 The adaptive solver uses a scaled root-mean-square error norm. For five concentration variables, it is
 
-$$
-\mathrm{err}
-=
-\sqrt{
-\frac{1}{5}
-\sum_{i=1}^{5}
-\left(
-\frac{y_i^{\mathrm{high}}-y_i^{\mathrm{low}}}
-{\mathrm{atol}+\mathrm{rtol}|y_i|}
-\right)^2
-}.
-$$
+The scaled error norm is calculated as:
 
-The tolerances are
+**err = sqrt((1/5) × Σᵢ₌₁⁵ [(yᵢ_high − yᵢ_low) / (atol + rtol × |yᵢ|)]²)**
 
-$$
-\mathrm{atol}=10^{-12},\qquad
-\mathrm{rtol}=10^{-5}.
-$$
+where:
+
+- **atol = 0.000000000001 (10⁻¹²)**
+- **rtol = 0.00001 (10⁻⁵)**
+
+Here, yᵢ_high and yᵢ_low denote the high- and low-order numerical solutions, respectively, and yᵢ is the current solution value.
+
+A step is accepted when the scaled error is at most **1**. Otherwise, the step is rejected and the time step is reduced.
 
 A step is accepted when the scaled error is at most 1.
 

@@ -1,4 +1,4 @@
-# Exercise - 3: ASC-ODE (Numerical Methods for Ordinary Differential Equations)
+# Exercise 3: ASC-ODE (Numerical Methods for Ordinary Differential Equations)
 
 ## Team - 14
 
@@ -24,49 +24,49 @@ Four numerical methods are implemented:
 
 The experiments use the system
 
-$$
+\[
 \frac{dx}{dt}=v(t), \qquad
 \frac{dv}{dt}=-\frac{k}{m}x(t).
-$$
+\]
 
 The parameters and initial conditions are:
 
-- Mass: $m=1$
-- Spring stiffness: $k=1$
-- Initial position: $x(0)=1$
-- Initial velocity: $v(0)=0$
+- Mass: \(m=1\)
+- Spring stiffness: \(k=1\)
+- Initial position: \(x(0)=1\)
+- Initial velocity: \(v(0)=0\)
 
 The exact solution is
 
-$$
+\[
 x(t)=\cos(t), \qquad v(t)=-\sin(t).
-$$
+\]
 
 The total mechanical energy is
 
-$$
+\[
 E(t)=\frac{1}{2}mv(t)^2+\frac{1}{2}kx(t)^2.
-$$
+\]
 
 For these parameters, the exact energy is constant:
 
-$$
+\[
 E(t)=\frac{1}{2}\left(x(t)^2+v(t)^2\right)=0.5.
-$$
+\]
 
 ### Numerical experiments
 
 We use five different numbers of time steps:
 
-$$
+\[
 N=100,\;200,\;500,\;1000,\;2000.
-$$
+\]
 
 Two simulation intervals are considered:
 
-$$
+\[
 T=4\pi \qquad \text{and} \qquad T=20\pi.
-$$
+\]
 
 **Exercise 17.2.2:** Explicit Euler and Improved Euler are compared for both simulation intervals and all five step counts.
 
@@ -119,27 +119,27 @@ The numerical results demonstrate different behaviours:
 
 ### Convergence-order measurement – Exercise 17.4.1
 
-The convergence order of all four time-stepping methods is measured using the mass-spring system with $m=k=1$ and initial condition $y(0)=(1,0)$.
+The convergence order of all four time-stepping methods is measured using the mass-spring system with \(m=k=1\) and initial condition \(y(0)=(1,0)\).
 
-The simulation is performed up to $T=2\pi$, where the exact final solution is $y(T)=(1,0)$.
+The simulation is performed up to \(T=2\pi\), where the exact final solution is \(y(T)=(1,0)\).
 
 The number of time steps is varied as follows:
 
-$$
+\[
 N=2^4,2^5,\ldots,2^{12}.
-$$
+\]
 
 For each method, the final solution error is calculated:
 
-$$
+\[
 e(\tau)=\|y_N-y(T)\|.
-$$
+\]
 
 The experimental convergence order is determined using two consecutive step sizes:
 
-$$
+\[
 p=\log_2\left(\frac{e(\tau)}{e(\tau/2)}\right).
-$$
+\]
 
 The measured errors are stored in `results/17.4.1_convergence/convergence_errors.csv`.
 
@@ -162,19 +162,19 @@ The measured orders are close to the theoretical values. Explicit Euler and Impl
 
 The convergence-order measurement is also implemented as an automated test using Catch2.
 
-The test is located in `tests/test_convergence.cpp`. It uses the same mass-spring problem and calculates the errors for two consecutive step sizes, corresponding to $N=2048$ and $N=4096$.
+The test is located in `tests/test_convergence.cpp`. It uses the same mass-spring problem and calculates the errors for two consecutive step sizes, corresponding to \(N=2048\) and \(N=4096\).
 
 For each method, the measured order is calculated as
 
-$$
+\[
 p=\log_2\left(\frac{e(\tau)}{e(\tau/2)}\right).
-$$
+\]
 
-Catch2 `REQUIRE` assertions verify that the measured order differs from the expected theoretical order by no more than $0.1$:
+Catch2 `REQUIRE` assertions verify that the measured order differs from the expected theoretical order by no more than \(0.1\):
 
-$$
+\[
 |p-p_{\mathrm{expected}}|\leq 0.1.
-$$
+\]
 
 The automated tests cover all four implemented methods:
 
@@ -206,69 +206,69 @@ All four convergence-order tests passed successfully.
 
 An electric RC circuit is modelled using a time-dependent voltage source
 
-$$
+\[
 U_0(t)=\cos(100\pi t).
-$$
+\]
 
 According to Ohm's law, the voltage across the resistor is
 
-$$
+\[
 U_R(t)=RI(t).
-$$
+\]
 
 For the capacitor, the current is given by
 
-$$
+\[
 I(t)=C\frac{dU_c(t)}{dt}.
-$$
+\]
 
 Kirchhoff's current law implies a constant current along the series circuit, and Kirchhoff's voltage law gives
 
-$$
+\[
 U_R(t)+U_c(t)=U_0(t).
-$$
+\]
 
 Substituting the resistor and capacitor equations yields
 
-$$
+\[
 RC\frac{dU_c(t)}{dt}+U_c(t)=U_0(t).
-$$
+\]
 
 For the given voltage source, the resulting ODE is
 
-$$
+\[
 \boxed{
 \frac{dU_c}{dt}
 =\frac{\cos(100\pi t)-U_c}{RC}
 }.
-$$
+\]
 
 To transform this equation into autonomous form, we introduce an additional variable
 
-$$
+\[
 z(t)=100\pi t,\qquad z'(t)=100\pi.
-$$
+\]
 
 The resulting autonomous system is
 
-$$
+\[
 \begin{aligned}
 U_c'&=\frac{1}{RC}(\cos(z)-U_c),\\
 z'&=100\pi,
 \end{aligned}
 \qquad U_c(0)=0,\quad z(0)=0.
-$$
+\]
 
 The system is solved using Explicit Euler, Implicit Euler and Crank–Nicolson for two parameter sets:
 
-- Circuit 1: $R=1,\ C=1$.
-- Circuit 2: $R=100,\ C=10^{-6}$.
+- Circuit 1: \(R=1,\ C=1\).
+- Circuit 2: \(R=100,\ C=10^{-6}\).
 
-The simulation interval is $0\leq t\leq0.1$ seconds, corresponding to five periods of the voltage source. Six different time-step sizes are considered:
+The simulation interval is \(0\leq t\leq0.1\) seconds, corresponding to five periods of the voltage source. Six different time-step sizes are considered:
 
-$$
+\[
 \tau=0.002,\;0.001,\;0.0005,\;0.0002,\;0.0001,\;0.00005.
-$$
+\]
 
 #### Results and plots
 
@@ -277,11 +277,11 @@ The numerical results and final voltage summaries are stored in `results/17.4.1_
 - `electric_network_results.csv`
 - `electric_network_summary.csv`
 
-**Circuit 1: $R=1,\ C=1$**
+**Circuit 1: \(R=1,\ C=1\)**
 
 ![RC circuit R=1 C=1](results/17.4.1_electric_network/plots/R1_C1.png)
 
-**Circuit 2: $R=100,\ C=10^{-6}$**
+**Circuit 2: \(R=100,\ C=10^{-6}\)**
 
 ![RC circuit R=100 C=1e-6](results/17.4.1_electric_network/plots/R100_C1e-6.png)
 
@@ -293,59 +293,59 @@ For the second parameter set, Explicit Euler becomes unstable for the larger tim
 
 The eigenvalue associated with the capacitor's decay is
 
-$$
+\[
 \lambda=-\frac{1}{RC}.
-$$
+\]
 
 For the linear test equation, the stability functions of the three methods are
 
-$$
+\[
 g_{\mathrm{EE}}(z)=1+z,
-$$
+\]
 
-$$
+\[
 g_{\mathrm{IE}}(z)=\frac{1}{1-z},
-$$
+\]
 
-$$
+\[
 g_{\mathrm{CN}}(z)=\frac{1+z/2}{1-z/2},
-$$
+\]
 
-where $z=\tau\lambda$.
+where \(z=\tau\lambda\).
 
 For Explicit Euler, the stability condition is
 
-$$
+\[
 |1+\tau\lambda|\leq1,
-$$
+\]
 
 which gives
 
-$$
+\[
 \tau\leq2RC.
-$$
+\]
 
-For $R=1,\ C=1$, the stability limit is $2$ seconds. All tested time steps are therefore stable.
+For \(R=1,\ C=1\), the stability limit is 2 seconds. All tested time steps are therefore stable.
 
-For $R=100,\ C=10^{-6}$, the stability limit is only
+For \(R=100,\ C=10^{-6}\), the stability limit is only
 
-$$
+\[
 \tau\leq2\cdot10^{-4}\text{ s}.
-$$
+\]
 
 Explicit Euler becomes unstable when the step size exceeds this limit. At the stability boundary, the numerical solution remains bounded but may still be inaccurate.
 
 The second parameter set is therefore stiff. Its time constant is
 
-$$
+\[
 RC=10^{-4}\text{ s},
-$$
+\]
 
 which is much smaller than the source period
 
-$$
+\[
 T_0=\frac{2\pi}{100\pi}=0.02\text{ s}.
-$$
+\]
 
 This large difference in time scales explains why Explicit Euler requires very small time steps for the stiff circuit.
 
@@ -361,7 +361,7 @@ Improved Euler provides a substantial accuracy improvement over Explicit Euler. 
 
 The convergence measurements confirm the expected theoretical orders: first order for Explicit and Implicit Euler, and second order for Improved Euler and Crank–Nicolson. These results are also verified automatically using Catch2.
 
-The RC circuit experiments demonstrate the importance of stability when solving stiff differential equations. The parameter set $R=100,\ C=10^{-6}$ is stiff because its time constant is much smaller than the source period. Explicit Euler becomes unstable for sufficiently large time steps, whereas Implicit Euler and Crank–Nicolson remain stable.
+The RC circuit experiments demonstrate the importance of stability when solving stiff differential equations. The parameter set \(R=100,\ C=10^{-6}\) is stiff because its time constant is much smaller than the source period. Explicit Euler becomes unstable for sufficiently large time steps, whereas Implicit Euler and Crank–Nicolson remain stable.
 
 Overall, Crank–Nicolson gives very good accuracy and energy preservation for the mass-spring oscillator. For the stiff RC circuit, implicit methods are more suitable than Explicit Euler. Using smaller time steps generally improves the numerical solution.
 
@@ -416,92 +416,97 @@ The two RC circuit figures are saved in `results/17.4.1_electric_network/plots/`
 
 ## Runge–Kutta Methods – Exercise 19.5
 
-A Runge–Kutta method with $s$ stages computes several slopes inside one time step:
+A Runge–Kutta method with \(s\) stages computes several slopes inside one time step:
 
-$$
+\[
 k^j = f\Big(y_n + \tau \sum_{l=0}^{s-1} a_{jl}\, k^l\Big), \qquad
 y_{n+1} = y_n + \tau \sum_{j=0}^{s-1} b_j\, k^j .
-$$
+\]
 
-The method is defined by its Butcher tableau $(a,b,c)$. The implicit Runge–Kutta time-stepper `ImplicitRungeKutta` and the functions `GaussLegendre`, `GaussRadau` and `computeABfromC` (`src/implicitRK.hpp`) were merged from the branch `RungeKutta` of the course repository.
+The method is defined by its Butcher tableau \((a,b,c)\). The implicit Runge–Kutta time-stepper `ImplicitRungeKutta` and the functions `GaussLegendre`, `GaussRadau` and `computeABfromC` (`src/implicitRK.hpp`) were merged from the branch `RungeKutta` of the course repository.
 
 ### Implemented and tested
 
-- **19.5.1 Comparison of Runge–Kutta methods** (`src/19.5.1_compare_methods.cpp`) – Gauss–Legendre and Radau IIA ($s=1,2,3$) and explicit $RK_4$ on the mass-spring system, the RC circuit of Exercise 17.4.1 (non-stiff and stiff) and the pendulum of Exercise 18.6.
-- **19.5.2 Check of `computeABfromC`** (`src/19.5.2_butcher_check.cpp`) for Gauss–Legendre and Radau IIA with $s=2,3$.
-- **19.5.3 Convergence orders** (`src/19.5.3_convergence.cpp`) of Gauss–Legendre and Radau IIA with $s=1,2,3$, and of explicit $RK_2$ and $RK_4$.
+- **19.5.1 Comparison of Runge–Kutta methods** (`src/19.5.1_compare_methods.cpp`) – Gauss–Legendre and Radau IIA (\(s=1,2,3\)) and explicit \(RK_4\) on the mass-spring system, the RC circuit of Exercise 17.4.1 (non-stiff and stiff) and the pendulum of Exercise 18.6.
+- **19.5.2 Check of `computeABfromC`** (`src/19.5.2_butcher_check.cpp`) for Gauss–Legendre and Radau IIA with \(s=2,3\).
+- **19.5.3 Convergence orders** (`src/19.5.3_convergence.cpp`) of Gauss–Legendre and Radau IIA with \(s=1,2,3\), and of explicit \(RK_2\) and \(RK_4\).
 - **19.5.4 Gauss points** (`src/19.5.4_gauss_points.cpp`) computed with the Legendre recurrence, `AutoDiff` (Exercise 18.5) and Newton's method.
-- **19.5.5 `ExplicitRungeKutta`** (`src/explicitRK.hpp`) – explicit Runge–Kutta method for an arbitrary Butcher tableau with strictly lower triangular $a$ (checked in the constructor, otherwise `std::invalid_argument` is thrown). The stages are computed one after the other, without Newton's method. It has the same constructor as `ImplicitRungeKutta`. The classical $RK_4$ tableau is provided as `RK4a`, `RK4b`, `RK4c`; its order 4 is verified in 19.5.3.
+- **19.5.5 `ExplicitRungeKutta`** (`src/explicitRK.hpp`) – explicit Runge–Kutta method for an arbitrary Butcher tableau with strictly lower triangular \(a\) (checked in the constructor, otherwise `std::invalid_argument` is thrown). The stages are computed one after the other, without Newton's method. It has the same constructor as `ImplicitRungeKutta`. The classical \(RK_4\) tableau is provided as `RK4a`, `RK4b`, `RK4c`; its order 4 is verified in 19.5.3.
 
 All parts are run by one executable, `task19` (`src/19.5_runge_kutta_main.cpp`).
 
 ### Comparison of the methods – Exercise 19.5.1
 
-**RC circuit** (model of Exercise 17.4.1, $T=0.1$, $N=50,\dots,2000$). The exact solution is
-$U_C(t)=\big(k^2\cos(\omega t)+k\omega\sin(\omega t)-k^2e^{-kt}\big)/(k^2+\omega^2)$ with $k=1/(RC)$, $\omega=100\pi$.
+**RC circuit** (model of Exercise 17.4.1, \(T=0.1\), \(N=50,\dots,2000\)). The exact solution is
+
+\[
+U_C(t)=\frac{k^2\cos(\omega t)+k\omega\sin(\omega t)-k^2e^{-kt}}{k^2+\omega^2}
+\]
+
+with \(k=1/(RC)\), \(\omega=100\pi\).
 
 ![RC circuit errors](results/19.5.1_compare_methods/plots/rc_circuit_error.png)
 
 ![Stiff RC circuit, N = 50](results/19.5.1_compare_methods/plots/rc_circuit_stiff_N50.png)
 
-| Method ($N=50$) | non-stiff: final error | stiff: final error | stiff: max. error |
+| Method (\(N=50\)) | non-stiff: final error | stiff: final error | stiff: max. error |
 |---|---:|---:|---:|
-| Explicit $RK_4$ | $1.6\times10^{-10}$ | unstable ($10^{187}$) | – |
-| Gauss–Legendre $s=1$ | $1.6\times10^{-8}$ | $5.1\times10^{-2}$ | $9.0\times10^{-1}$ |
-| Gauss–Legendre $s=2$ | $1.1\times10^{-10}$ | $6.0\times10^{-3}$ | $5.5\times10^{-1}$ |
-| Gauss–Legendre $s=3$ | $1.5\times10^{-13}$ | $1.4\times10^{-4}$ | $3.0\times10^{-1}$ |
-| Radau IIA $s=1$ | $9.5\times10^{-5}$ | $9.3\times10^{-3}$ | $5.6\times10^{-2}$ |
-| Radau IIA $s=2$ | $3.5\times10^{-7}$ | $2.6\times10^{-4}$ | $7.0\times10^{-2}$ |
-| Radau IIA $s=3$ | $4.2\times10^{-10}$ | $6.2\times10^{-5}$ | $6.3\times10^{-2}$ |
+| Explicit \(RK_4\) | \(1.6\times10^{-10}\) | unstable (\(10^{187}\)) | – |
+| Gauss–Legendre \(s=1\) | \(1.6\times10^{-8}\) | \(5.1\times10^{-2}\) | \(9.0\times10^{-1}\) |
+| Gauss–Legendre \(s=2\) | \(1.1\times10^{-10}\) | \(6.0\times10^{-3}\) | \(5.5\times10^{-1}\) |
+| Gauss–Legendre \(s=3\) | \(1.5\times10^{-13}\) | \(1.4\times10^{-4}\) | \(3.0\times10^{-1}\) |
+| Radau IIA \(s=1\) | \(9.5\times10^{-5}\) | \(9.3\times10^{-3}\) | \(5.6\times10^{-2}\) |
+| Radau IIA \(s=2\) | \(3.5\times10^{-7}\) | \(2.6\times10^{-4}\) | \(7.0\times10^{-2}\) |
+| Radau IIA \(s=3\) | \(4.2\times10^{-10}\) | \(6.2\times10^{-5}\) | \(6.3\times10^{-2}\) |
 
-For the non-stiff circuit the accuracy follows the order of the methods. For the stiff circuit ($\tau k=20$ at $N=50$), explicit $RK_4$ is unstable up to $N=200$ ($\tau\lambda$ outside its stability domain, which ends at about $-2.79$ on the negative real axis). All implicit methods are $A$-stable, but Gauss–Legendre is not $L$-stable: its stability function satisfies $|R(z)|\to1$ for $z\to-\infty$ (e.g. $R(-20)=-0.818$ for $s=1$), so the fast transient is damped slowly and oscillates. Radau IIA is $L$-stable ($R(-20)=0.048$ for $s=1$), so the transient is damped within one or two steps, and its maximum error is 5 to 16 times smaller.
+For the non-stiff circuit the accuracy follows the order of the methods. For the stiff circuit (\(\tau k=20\) at \(N=50\)), explicit \(RK_4\) is unstable up to \(N=200\) (\(\tau\lambda\) outside its stability domain, which ends at about \(-2.79\) on the negative real axis). All implicit methods are A-stable, but Gauss–Legendre is not L-stable: its stability function satisfies \(|R(z)|\to1\) for \(z\to-\infty\) (e.g. \(R(-20)=-0.818\) for \(s=1\)), so the fast transient is damped slowly and oscillates. Radau IIA is L-stable (\(R(-20)=0.048\) for \(s=1\)), so the transient is damped within one or two steps, and its maximum error is 5 to 16 times smaller.
 
-**Pendulum** (model of Exercise 18.6, $l=1$, $g=9.81$, $\alpha_0=\pi/4$, $T=100$, $\tau=0.1$), energy $E=\tfrac12\alpha'^2-\tfrac{g}{l}\cos\alpha$:
+**Pendulum** (model of Exercise 18.6, \(l=1\), \(g=9.81\), \(\alpha_0=\pi/4\), \(T=100\), \(\tau=0.1\)), energy \(E=\tfrac12\alpha'^2-\tfrac{g}{l}\cos\alpha\):
 
 ![Pendulum energy error](results/19.5.1_compare_methods/plots/pendulum_energy.png)
 
-| Method | max. $\lvert E(t)-E(0)\rvert$ |
+| Method | max. \(\lvert E(t)-E(0)\rvert\) |
 |---|---:|
-| Explicit $RK_4$ | $3.0\times10^{-2}$ |
-| Gauss–Legendre $s=1,2,3$ | $3.3\times10^{-3}$, $1.6\times10^{-5}$, $3.2\times10^{-8}$ |
-| Radau IIA $s=1,2,3$ | $2.87$, $5.8\times10^{-1}$, $6.2\times10^{-4}$ |
+| Explicit \(RK_4\) | \(3.0\times10^{-2}\) |
+| Gauss–Legendre \(s=1,2,3\) | \(3.3\times10^{-3}\), \(1.6\times10^{-5}\), \(3.2\times10^{-8}\) |
+| Radau IIA \(s=1,2,3\) | \(2.87\), \(5.8\times10^{-1}\), \(6.2\times10^{-4}\) |
 
-The energy error of the Gauss–Legendre methods stays bounded (they are symplectic), whereas Radau IIA and $RK_4$ lose energy steadily (numerical damping); with Radau IIA $s=1$ the pendulum comes to rest.
+The energy error of the Gauss–Legendre methods stays bounded (they are symplectic), whereas Radau IIA and \(RK_4\) lose energy steadily (numerical damping); with Radau IIA \(s=1\) the pendulum comes to rest.
 
 The RC-circuit errors were also checked with the exact solution and an independent NumPy calculation of the Runge–Kutta steps; they agree to all printed digits. All data is stored in `results/19.5.1_compare_methods/`.
 
 ### Check of `computeABfromC` – Exercise 19.5.2
 
-Given only the $c$-values, `computeABfromC` reproduces the known Butcher tableaus of Gauss–Legendre and Radau IIA ($s=2,3$). The largest differences are $\max|a-a_{\text{known}}| \le 1.1\times10^{-16}$ and $\max|b-b_{\text{known}}| \le 2.2\times10^{-16}$, i.e. double-precision rounding. The $c$-values from `GaussLegendre` and `GaussRadau` agree with the known values to $1.1\times10^{-16}$. The differences are stored in `results/19.5.2_butcher_check/butcher_check.csv`.
+Given only the \(c\)-values, `computeABfromC` reproduces the known Butcher tableaus of Gauss–Legendre and Radau IIA (\(s=2,3\)). The largest differences are \(\max|a-a_{\text{known}}| \le 1.1\times10^{-16}\) and \(\max|b-b_{\text{known}}| \le 2.2\times10^{-16}\), i.e. double-precision rounding. The \(c\)-values from `GaussLegendre` and `GaussRadau` agree with the known values to \(1.1\times10^{-16}\). The differences are stored in `results/19.5.2_butcher_check/butcher_check.csv`.
 
 ### Convergence-order measurement – Exercises 19.5.3 and 19.5.5
 
-Same setup as in Exercise 17.4.1: mass-spring system with $m=k=1$, $y(0)=(1,0)$, $T=2\pi$, $N=2^4,\ldots,2^{12}$, error $e(\tau)=\|y_N-y(T)\|$ and order $p=\log_2\big(e(\tau)/e(\tau/2)\big)$. The data is stored in `results/19.5.3_convergence/convergence.csv`.
+Same setup as in Exercise 17.4.1: mass-spring system with \(m=k=1\), \(y(0)=(1,0)\), \(T=2\pi\), \(N=2^4,\ldots,2^{12}\), error \(e(\tau)=\|y_N-y(T)\|\) and order \(p=\log_2\big(e(\tau)/e(\tau/2)\big)\). The data is stored in `results/19.5.3_convergence/convergence.csv`.
 
 **Convergence-order plot**
 
 ![Runge-Kutta convergence orders](results/19.5.3_convergence/plots/convergence_orders.png)
 
-| Method | Expected order | Measured order (linear fit, error $>10^{-12}$) |
+| Method | Expected order | Measured order (linear fit, error \(>10^{-12}\)) |
 |---|---:|---:|
-| Explicit $RK_2$ (mid-point) | 2 | 2.0019 |
-| Explicit $RK_4$ (classical) | 4 | 3.9998 |
-| Gauss–Legendre $s=1$ | 2 | 1.9973 |
-| Gauss–Legendre $s=2$ | 4 | 3.9983 |
-| Gauss–Legendre $s=3$ | 6 | 5.9959 |
-| Radau IIA $s=1$ | 1 | 0.9167 |
-| Radau IIA $s=2$ | 3 | 2.9983 |
-| Radau IIA $s=3$ | 5 | 4.9977 |
+| Explicit \(RK_2\) (mid-point) | 2 | 2.0019 |
+| Explicit \(RK_4\) (classical) | 4 | 3.9998 |
+| Gauss–Legendre \(s=1\) | 2 | 1.9973 |
+| Gauss–Legendre \(s=2\) | 4 | 3.9983 |
+| Gauss–Legendre \(s=3\) | 6 | 5.9959 |
+| Radau IIA \(s=1\) | 1 | 0.9167 |
+| Radau IIA \(s=2\) | 3 | 2.9983 |
+| Radau IIA \(s=3\) | 5 | 4.9977 |
 
-The measurements confirm order $2s$ for Gauss–Legendre and $2s-1$ for Radau IIA. Radau IIA with $s=1$ is the implicit Euler method and Gauss–Legendre with $s=1$ is the implicit mid-point rule (for this linear problem identical to Crank–Nicolson); their errors and fitted orders are identical to the Implicit Euler and Crank–Nicolson results of Exercise 17.4.1.
+The measurements confirm order \(2s\) for Gauss–Legendre and \(2s-1\) for Radau IIA. Radau IIA with \(s=1\) is the implicit Euler method and Gauss–Legendre with \(s=1\) is the implicit mid-point rule (for this linear problem identical to Crank–Nicolson); their errors and fitted orders are identical to the Implicit Euler and Crank–Nicolson results of Exercise 17.4.1.
 
-For very small time steps (Gauss–Legendre $s=3$ from $N\approx512$, Radau IIA $s=3$ from $N\approx2048$) the error stays at about $10^{-15}$ and the measured orders become meaningless: the error has reached the limit of double-precision arithmetic, and rounding errors (also from the Newton solver) dominate. These points are excluded from the fit.
+For very small time steps (Gauss–Legendre \(s=3\) from \(N\approx512\), Radau IIA \(s=3\) from \(N\approx2048\)) the error stays at about \(10^{-15}\) and the measured orders become meaningless: the error has reached the limit of double-precision arithmetic, and rounding errors (also from the Newton solver) dominate. These points are excluded from the fit.
 
-The errors were verified independently with NumPy, using $y_{n+1}=R(\tau J)y_n$ with the stability matrix $R(Z)=I+(b^T\otimes Z)(I-A\otimes Z)^{-1}(\mathbf 1\otimes I)$; above $10^{-12}$ they agree to all printed digits.
+The errors were verified independently with NumPy, using \(y_{n+1}=R(\tau J)y_n\) with the stability matrix \(R(Z)=I+(b^T\otimes Z)(I-A\otimes Z)^{-1}(\mathbf 1\otimes I)\); above \(10^{-12}\) they agree to all printed digits.
 
 ### Gauss points with AutoDiff and Newton's method – Exercise 19.5.4
 
-The Gauss points are the roots of the Legendre polynomial $P_s$ on $[-1,1]$, transformed to $[0,1]$ by $c=(1-x)/2$. $P_s$ and $P_s'$ are evaluated with the Legendre recurrence using `AutoDiff<1>`, and each root is found with Newton's method $x \leftarrow x - P_s(x)/P_s'(x)$ from the initial guess $x_j=\cos\big(\pi\frac{j+3/4}{s+1/2}\big)$. For $s=1,\ldots,5$ the computed points agree with `GaussLegendre` to all digits, after at most 5 Newton iterations (`results/19.5.4_gauss_points/gauss_points.csv`).
+The Gauss points are the roots of the Legendre polynomial \(P_s\) on \([-1,1]\), transformed to \([0,1]\) by \(c=(1-x)/2\). \(P_s\) and \(P_s'\) are evaluated with the Legendre recurrence using `AutoDiff<1>`, and each root is found with Newton's method \(x \leftarrow x - P_s(x)/P_s'(x)\) from the initial guess \(x_j=\cos\big(\pi\frac{j+3/4}{s+1/2}\big)\). For \(s=1,\ldots,5\) the computed points agree with `GaussLegendre` to all digits, after at most 5 Newton iterations (`results/19.5.4_gauss_points/gauss_points.csv`).
 
 ### Building and running
 
@@ -515,50 +520,236 @@ python3 src/19.5.1_compare_methods_plot.py
 
 The executable prints the Butcher tableau check, the Gauss points and the convergence tables, and the comparison of 19.5.1, and writes the result files to `results/19.5.1_compare_methods/`, `results/19.5.2_butcher_check/`, `results/19.5.3_convergence/` and `results/19.5.4_gauss_points/`. The plot is saved in `results/19.5.3_convergence/plots/`.
 
+## Automatic Step-Size Control – Exercise 20.6
+
+This part implements an adaptive ODE solver and tests its behaviour using the mass-spring system and the Bogacki–Shampine embedded Runge–Kutta pair.
+
+### Implemented components – Exercise 20.6.1
+
+The interface `EmbeddedTimeStepper` extends `TimeStepper` with two functions:
+
+- `doStepWithError`, which advances one step and returns an estimate of the local error.
+- `order`, which returns the order used by the adaptive step-size controller.
+
+The class `CombinedTimeStepper` combines two existing time-stepping methods. It computes both solutions from the same initial value, uses their difference as an error estimate, and returns the higher-order solution.
+
+The generic function `SolveODE_Adaptive` controls the step size using the estimated error and the requested tolerance. It:
+
+- accepts a step when the estimated error satisfies the tolerance criterion;
+- rejects an inaccurate step without modifying the current solution;
+- adjusts the next step size with a bounded step-size factor;
+- limits the final step so that the solver does not step beyond the requested final time;
+- catches exceptions from failed implicit steps, such as non-converging Newton iterations, and retries with a smaller step;
+- records the numbers of accepted and rejected steps.
+
+The implementation is in `src/20.6.1_embedded_timestepper.hpp`. The mass-spring and Newton-failure tests are in `src/20.6.1_adaptive_solver.cpp`.
+
+#### Mass-spring test
+
+The mass-spring system is integrated up to \(T=2\pi\), using Explicit Euler as the lower-order method and Improved Euler as the higher-order method. The tolerance is \(10^{-5}\).
+
+| Quantity | Result |
+|---|---:|
+| Final time | \(2\pi\) |
+| Final position | \(1.0\) |
+| Final velocity | \(-1.04757\times10^{-10}\) |
+| Final solution error | \(1.04757\times10^{-10}\) |
+| Accepted steps | 628319 |
+| Rejected steps | 4 |
+
+The numerical solution reaches the requested final time and agrees closely with the exact solution \(y(2\pi)=(1,0)\).
+
+#### Newton-failure recovery test
+
+The adaptive solver is also tested with the nonlinear scalar equation
+
+\[
+y'=-y^2,\qquad y(0)=1,
+\]
+
+whose exact solution is
+
+\[
+y(t)=\frac{1}{1+t}.
+\]
+
+Implicit Euler and Crank–Nicolson are combined, and a deliberately large initial step triggers a Newton non-convergence. The adaptive solver rejects failed steps, reduces the step size and continues.
+
+| Quantity | Result |
+|---|---:|
+| Tolerance | \(0.05\) |
+| Final time | \(10\) |
+| Numerical solution | \(0.0860247\) |
+| Exact solution | \(0.0909091\) |
+| Final error | \(0.00488443\) |
+| Accepted steps | 23 |
+| Rejected steps | 5 |
+
+This test confirms that a failed Newton iteration does not terminate the adaptive integration and that the solver can recover by reducing the step size.
+
+The results are stored in `results/20.6.1_adaptive_solver/solution.csv` and `results/20.6.1_adaptive_solver/summary.csv`.
+
+### Bogacki–Shampine embedded Runge–Kutta method – Exercise 20.6.2
+
+The explicit Runge–Kutta implementation in `src/explicitRK.hpp` is extended to support two sets of weights, \(b\) and \(\hat b\), while retaining the original constructor and `doStep` functionality used by the earlier Runge–Kutta exercises.
+
+The Bogacki–Shampine 3(2) pair uses four stages:
+
+\[
+A=
+\begin{pmatrix}
+0&0&0&0\\
+\frac12&0&0&0\\
+0&\frac34&0&0\\
+\frac29&\frac13&\frac49&0
+\end{pmatrix},
+\qquad
+c=
+\begin{pmatrix}
+0\\
+\frac12\\
+\frac34\\
+1
+\end{pmatrix}.
+\]
+
+The third-order weights are
+
+\[
+b=
+\begin{pmatrix}
+\frac29\\
+\frac13\\
+\frac49\\
+0
+\end{pmatrix},
+\]
+
+and the second-order weights are
+
+\[
+\hat b=
+\begin{pmatrix}
+\frac{7}{24}\\
+\frac14\\
+\frac13\\
+\frac18
+\end{pmatrix}.
+\]
+
+The two solutions are compared using constant time steps on the mass-spring problem up to \(T=2\pi\). The final errors are measured against the exact solution.
+
+| Steps | Error with \(b\) | Error with \(\hat b\) | Measured order \(b\) | Measured order \(\hat b\) |
+|---:|---:|---:|---:|---:|
+| 10 | \(6.29767\times10^{-2}\) | \(6.57929\times10^{-2}\) | – | – |
+| 20 | \(8.07659\times10^{-3}\) | \(1.39673\times10^{-2}\) | 2.963 | 2.236 |
+| 40 | \(1.01385\times10^{-3}\) | \(3.29915\times10^{-3}\) | 2.994 | 2.082 |
+| 80 | \(1.26816\times10^{-4}\) | \(8.11875\times10^{-4}\) | 2.999 | 2.023 |
+| 160 | \(1.58539\times10^{-5}\) | \(2.02142\times10^{-4}\) | 3.000 | 2.006 |
+| 320 | \(1.98178\times10^{-6}\) | \(5.04834\times10^{-5}\) | 3.000 | 2.001 |
+| 640 | \(2.47724\times10^{-7}\) | \(1.26176\times10^{-5}\) | 3.000 | 2.000 |
+
+The measured orders approach 3 for the solution using \(b\) and 2 for the solution using \(\hat b\), confirming the theoretical orders of the Bogacki–Shampine pair.
+
+The implementation and convergence results are in `src/20.6.2_bogacki_shampine.cpp` and `results/20.6.2_bogacki_shampine/convergence.csv`.
+
+### Testing adaptive step-size control – Exercise 20.6.3
+
+The adaptive solver is tested with the Bogacki–Shampine 3(2) pair on the mass-spring system. The integration interval is \(0\leq t\leq2\pi\), and the initial step size is \(0.1\).
+
+The experiment is repeated for several requested tolerances. For each run, the final-time error is calculated using the exact solution \(y(T)=(1,0)\).
+
+| Tolerance | Final-time error | Error / tolerance | Accepted steps | Rejected steps |
+|---:|---:|---:|---:|---:|
+| \(10^{-2}\) | \(2.4318\times10^{-2}\) | 2.4318 | 15 | 0 |
+| \(10^{-3}\) | \(9.4232\times10^{-4}\) | 0.9423 | 42 | 0 |
+| \(10^{-4}\) | \(3.0647\times10^{-5}\) | 0.3065 | 129 | 1 |
+| \(10^{-5}\) | \(9.7206\times10^{-7}\) | 0.0972 | 406 | 1 |
+| \(10^{-6}\) | \(3.0770\times10^{-8}\) | 0.0308 | 1283 | 2 |
+
+The final-time error decreases as the requested tolerance is reduced. Each tenfold reduction in tolerance leads to a substantially smaller final error, while the number of accepted steps increases. This demonstrates that the adaptive step-size controller responds to the requested accuracy.
+
+**Final-time error versus requested tolerance**
+
+![Adaptive step-size control: Error vs tolerance](results/20.6.3_step_size_control/error_vs_tolerance.png)
+
+The plot uses logarithmic axes and includes a reference line proportional to the requested tolerance. The numerical results show the expected decreasing error trend as the tolerance becomes stricter.
+
+The data is stored in `results/20.6.3_step_size_control/tolerance_results.csv`. The plot is generated using `src/20.6.3_plot_results.py`.
+
+### Building and running
+
+Configure the project:
+
+```bash
+cmake -S . -B build
+```
+
+Build and run the individual exercises:
+
+```bash
+cmake --build build --target task20_6_1
+./build/task20_6_1
+
+cmake --build build --target task20_6_2
+./build/task20_6_2
+
+cmake --build build --target task20_6_3
+./build/task20_6_3
+```
+
+Generate the error-versus-tolerance plot:
+
+```bash
+python3 src/20.6.3_plot_results.py
+```
+
+The numerical results and plot are stored in the corresponding `results/20.6.x_.../` directories.
+
 ## Mechanical Systems – Exercise 21.8
 
-A mechanical system satisfies $Mx''=F(x)$; without friction the energy $E=\tfrac12 x'^TMx'+U(x)$ is constant. Rigid parts are modelled by constraints $c(x)=0$ with Lagrange multipliers:
+A mechanical system satisfies \(Mx''=F(x)\); without friction the energy \(E=\tfrac12 x'^TMx'+U(x)\) is constant. Rigid parts are modelled by constraints \(c(x)=0\) with Lagrange multipliers:
 
-$$
+\[
 Mx'' = F(x) + \nabla c(x)^T\lambda, \qquad c(x) = 0 .
-$$
+\]
 
 The mass-spring classes and the solvers `SolveODE_Newmark` and `SolveODE_Alpha` (`mechsystem/`) were merged from the branch `Newmark` of the course repository.
 
 ### Implemented and tested
 
 - **21.8.1 a) Examples** – the C++ example `mechsystem/mass_spring.cpp` (target `test_mass_spring`) runs; output in `results/21.8.1_examples/test_mass_spring_output.txt`. The Python example was not run: we did not build the pybind11 module `mass_spring` with our Windows toolchain (MinGW with Python 3.14 is not a supported combination for it), and our Linux environment has no pybind11 and no network access to install it.
-- **21.8.1 b) Distance constraints** (`mechsystem/mass_spring.hpp`) – `DistanceConstraint` (length, two connectors), `addConstraint`, state vector $(p,\lambda)$ of dimension $D\cdot n_{\text{masses}}+n_{\text{constraints}}$, constraint function $c=|p_1-p_2|^2-l^2$ (a polynomial: smooth, no square root), constraint force $\lambda\nabla c$, mass function `Projector(dim, 0, D*nm)`, and consistent initial values `ComputeConsistentStart` ($c''(0)=0$ gives a small linear system for $\lambda(0)$).
-- **21.8.1 c) Exact derivative** of `MSS_Function` (four $D\times D$ blocks per spring and per constraint, plus the constraint rows and columns); the professor's numerical derivative is kept as `evaluateDerivNumerical` for the test.
+- **21.8.1 b) Distance constraints** (`mechsystem/mass_spring.hpp`) – `DistanceConstraint` (length, two connectors), `addConstraint`, state vector \((p,\lambda)\) of dimension \(D\cdot n_{\text{masses}}+n_{\text{constraints}}\), constraint function \(c=|p_1-p_2|^2-l^2\) (a polynomial: smooth, no square root), constraint force \(\lambda\nabla c\), mass function `Projector(dim, 0, D*nm)`, and consistent initial values `ComputeConsistentStart` (\(c''(0)=0\) gives a small linear system for \(\lambda(0)\)).
+- **21.8.1 c) Exact derivative** of `MSS_Function` (four \(D\times D\) blocks per spring and per constraint, plus the constraint rows and columns); the professor's numerical derivative is kept as `evaluateDerivNumerical` for the test.
 - **21.8.1 d) Structures** (`src/21.8.1_structures.cpp`) – double pendulum with springs and with constraints, chain, spinning top, crane.
 - **21.8.2 e) `SolveODE_Verlet`** (`mechsystem/Newmark.hpp`) – Störmer–Verlet, explicit, one evaluation of the acceleration per step; energy of the pendulum over 1000 periods (`src/21.8.2_pendulum_energy.cpp`). The pendulum class of 18.6 was moved to `src/pendulum_ad.hpp` (the output of `pendulum` is unchanged).
 - **21.8.2 f) Stability limit of Störmer–Verlet** for a chain (`src/21.8.2_verlet_chain.cpp`), power iteration, NumPy check.
-- **21.8.2 g) Pendulum as DAE** with the generalized-$\alpha$ method (`src/21.8.2_pendulum_dae.cpp`).
+- **21.8.2 g) Pendulum as DAE** with the generalized-\(\alpha\) method (`src/21.8.2_pendulum_dae.cpp`).
 
 All parts are run by one executable, `task21` (`src/21.8_mechanical_main.cpp`). The details are on the documentation page `docs/sites/mechanical.md`.
 
 ### Exact derivative – Exercise 21.8.1 c)
 
-For a spring with $d=p_1-p_2$, $r=|d|$: $\partial F_1/\partial d = -K$ with $K = k\big[(1-\tfrac{l}{r})I + \tfrac{l}{r^3}dd^T\big]$, giving $-K, +K, +K, -K$ at the four block positions. A constraint gives $\pm2\lambda I$ at the same positions, the columns $\pm2d$ and the rows $\pm2d^T$.
+For a spring with \(d=p_1-p_2\), \(r=|d|\): \(\partial F_1/\partial d = -K\) with \(K = k\big[(1-\tfrac{l}{r})I + \tfrac{l}{r^3}dd^T\big]\), giving \(-K, +K, +K, -K\) at the four block positions. A constraint gives \(\pm2\lambda I\) at the same positions, the columns \(\pm2d\) and the rows \(\pm2d^T\).
 
-| System (5 random states) | $\max\lvert J_{\text{exact}}-J_{\text{num}}\rvert$ | relative |
+| System (5 random states) | \(\max\lvert J_{\text{exact}}-J_{\text{num}}\rvert\) | relative |
 |---|---:|---:|
-| 2D: 3 masses, 2 springs, 2 constraints | $4.4\times10^{-7}$ | $\le 2.2\times10^{-8}$ |
-| 3D: 4 masses, 5 springs, 3 constraints | $1.4\times10^{-6}$ | $\le 1.2\times10^{-8}$ |
+| 2D: 3 masses, 2 springs, 2 constraints | \(4.4\times10^{-7}\) | \(\le 2.2\times10^{-8}\) |
+| 3D: 4 masses, 5 springs, 3 constraints | \(1.4\times10^{-6}\) | \(\le 1.2\times10^{-8}\) |
 
-A relative difference of $10^{-8}$ is the accuracy of central differences with $\varepsilon=10^{-8}$ (`results/21.8.1_jacobian_check/jacobian_check.csv`).
+A relative difference of \(10^{-8}\) is the accuracy of central differences with \(\varepsilon=10^{-8}\) (`results/21.8.1_jacobian_check/jacobian_check.csv`).
 
 ### Constrained structures – Exercises 21.8.1 b), d)
 
-Generalized-$\alpha$ with $\rho_\infty=0.8$ and consistent initial values (`results/21.8.1_structures/summary.csv`):
+Generalized-\(\alpha\) with \(\rho_\infty=0.8\) and consistent initial values (`results/21.8.1_structures/summary.csv`):
 
-| Structure | masses | springs | constraints | $\max\lvert c\rvert$ | $\max\lvert E-E(0)\rvert$ |
+| Structure | masses | springs | constraints | \(\max\lvert c\rvert\) | \(\max\lvert E-E(0)\rvert\) |
 |---|---:|---:|---:|---:|---:|
-| double pendulum, springs | 2 | 2 | 0 | – | $1.1\times10^{-4}$ |
-| double pendulum, constraints | 2 | 0 | 2 | $3.2\times10^{-12}$ | $3.4\times10^{-3}$ |
-| chain | 6 | 0 | 6 | $3.2\times10^{-12}$ | $4.2\times10^{-2}$ |
-| spinning top | 3 | 0 | 6 | $8.3\times10^{-13}$ | $1.5\times10^{-3}$ |
-| crane | 11 | 20 | 1 | $5.3\times10^{-15}$ | $2.6\times10^{-5}$ |
+| double pendulum, springs | 2 | 2 | 0 | – | \(1.1\times10^{-4}\) |
+| double pendulum, constraints | 2 | 0 | 2 | \(3.2\times10^{-12}\) | \(3.4\times10^{-3}\) |
+| chain | 6 | 0 | 6 | \(3.2\times10^{-12}\) | \(4.2\times10^{-2}\) |
+| spinning top | 3 | 0 | 6 | \(8.3\times10^{-13}\) | \(1.5\times10^{-3}\) |
+| crane | 11 | 20 | 1 | \(5.3\times10^{-15}\) | \(2.6\times10^{-5}\) |
 
 ![Double pendulum](results/21.8.1_structures/plots/double_pendulum.png)
 
@@ -568,50 +759,50 @@ Generalized-$\alpha$ with $\rho_\infty=0.8$ and consistent initial values (`resu
 
 ![Crane](results/21.8.1_structures/plots/crane.png)
 
-The constraints hold to $10^{-12}$ or better; the energy loss is the numerical damping of $\rho_\infty=0.8$. The spinning top (tip fixed, 3 masses on a ring, 6 rods, rotating start $v=\omega\times p$, $|\omega|=30$, tilt $0.3$) precesses with a measured mean rate of $1.701$ rad/s; rigid-body theory for steady precession, $Mgh=\Omega(I_3\omega_3-I_1\Omega\cos\theta)$, gives $1.744$ rad/s (our top also nutates, so the rates need not agree exactly). The crane (beams = springs with $k=10^4$) vibrates around its deflected position (tip displacement between 0 and $-0.33$) while the load swings on its rope.
+The constraints hold to \(10^{-12}\) or better; the energy loss is the numerical damping of \(\rho_\infty=0.8\). The spinning top (tip fixed, 3 masses on a ring, 6 rods, rotating start \(v=\omega\times p\), \(|\omega|=30\), tilt \(0.3\)) precesses with a measured mean rate of \(1.701\) rad/s; rigid-body theory for steady precession, \(Mgh=\Omega(I_3\omega_3-I_1\Omega\cos\theta)\), gives \(1.744\) rad/s (our top also nutates, so the rates need not agree exactly). The crane (beams = springs with \(k=10^4\)) vibrates around its deflected position (tip displacement between 0 and \(-0.33\)) while the load swings on its rope.
 
 ### Pendulum energy over 1000 periods – Exercise 21.8.2 e)
 
-$l=1$, $g=9.81$, $\alpha_0=\pi/4$, period $T=4\sqrt{l/g}\,K(\sin\frac{\alpha_0}{2})=2.0862558726$ s (elliptic integral via the arithmetic-geometric mean), $\tau=T/100$, 100 000 steps, $E=\tfrac12\alpha'^2-\tfrac{g}{l}\cos\alpha$, $E(0)=-6.93671752$:
+\(l=1\), \(g=9.81\), \(\alpha_0=\pi/4\), period \(T=4\sqrt{l/g}\,K(\sin\frac{\alpha_0}{2})=2.0862558726\) s (elliptic integral via the arithmetic-geometric mean), \(\tau=T/100\), 100 000 steps, \(E=\tfrac12\alpha'^2-\tfrac{g}{l}\cos\alpha\), \(E(0)=-6.93671752\):
 
-| Method | $E$ after 1000 periods | $\min E-E(0)$ | $\max E-E(0)$ |
+| Method | \(E\) after 1000 periods | \(\min E-E(0)\) | \(\max E-E(0)\) |
 |---|---:|---:|---:|
-| Explicit Euler | 1931.34 | 0 | $+1947.4$ |
-| Implicit Euler | $-9.81$ | $-2.873$ | 0 |
-| Crank–Nicolson | $-6.93689$ | $-3.0\times10^{-4}$ | $+2.5\times10^{-10}$ |
-| Störmer–Verlet | $-6.93867$ | $-2.9\times10^{-3}$ | 0 |
+| Explicit Euler | 1931.34 | 0 | \(+1947.4\) |
+| Implicit Euler | \(-9.81\) | \(-2.873\) | 0 |
+| Crank–Nicolson | \(-6.93689\) | \(-3.0\times10^{-4}\) | \(+2.5\times10^{-10}\) |
+| Störmer–Verlet | \(-6.93867\) | \(-2.9\times10^{-3}\) | 0 |
 
 ![Pendulum energy](results/21.8.2_pendulum_energy/plots/pendulum_energy.png)
 
-Explicit Euler gains energy (the pendulum starts to rotate), implicit Euler loses it (the pendulum comes to rest at $E=-g/l$). Crank–Nicolson and Störmer–Verlet have no drift: the energy error oscillates with the motion and is as large after 1000 periods as in the first period. Störmer–Verlet is explicit and cheap, but its energy error is larger and its step size is limited.
+Explicit Euler gains energy (the pendulum starts to rotate), implicit Euler loses it (the pendulum comes to rest at \(E=-g/l\)). Crank–Nicolson and Störmer–Verlet have no drift: the energy error oscillates with the motion and is as large after 1000 periods as in the first period. Störmer–Verlet is explicit and cheap, but its energy error is larger and its step size is limited.
 
 ### Stability limit of Störmer–Verlet – Exercise 21.8.2 f)
 
-Hanging chain of 10 masses ($m=1$) and springs ($l=1$, $k=1000$). The equilibrium is found with Newton's method (exact derivative); the eigenvalues of $-J$ at the equilibrium are $\omega_i^2$; Störmer–Verlet is stable for $\tau\omega_{\max}<2$. The experiment starts with a perturbation of size $10^{-3}$, runs 20 000 steps, and does a bisection on $\tau$ (unstable if a coordinate moves further than 1).
+Hanging chain of 10 masses (\(m=1\)) and springs (\(l=1\), \(k=1000\)). The equilibrium is found with Newton's method (exact derivative); the eigenvalues of \(-J\) at the equilibrium are \(\omega_i^2\); Störmer–Verlet is stable for \(\tau\omega_{\max}<2\). The experiment starts with a perturbation of size \(10^{-3}\), runs 20 000 steps, and does a bisection on \(\tau\) (unstable if a coordinate moves further than 1).
 
 | Quantity | Value |
 |---|---:|
-| $\omega_{\max}^2$ (power iteration, 196 iterations) | 3911.145611572 |
-| $\omega_{\max}^2$ (`numpy.linalg.eigvals`) | relative difference $6.5\times10^{-14}$ |
-| $\tau_{\max}=2/\omega_{\max}$ | 0.0319799664 |
-| $\tau_{\max}$ measured (bisection) | 0.0319799731 (relative difference $2.1\times10^{-7}$) |
+| \(\omega_{\max}^2\) (power iteration, 196 iterations) | 3911.145611572 |
+| \(\omega_{\max}^2\) (`numpy.linalg.eigvals`) | relative difference \(6.5\times10^{-14}\) |
+| \(\tau_{\max}=2/\omega_{\max}\) | 0.0319799664 |
+| \(\tau_{\max}\) measured (bisection) | 0.0319799731 (relative difference \(2.1\times10^{-7}\)) |
 
 ![Stoermer-Verlet stability](results/21.8.2_verlet_chain/plots/verlet_stability.png)
 
 ### Pendulum as DAE – Exercise 21.8.2 g)
 
-Fix, one mass, one rod ($l=1$), $\alpha_0=\pi/4$, $\tau=0.01$, $t\in[0,10]$, unknowns $(p_x,p_y,\lambda)$, $mp''=mg+2\lambda p$, $|p|^2=l^2$. Physically $\lambda=-T/(2l)$ with the rod tension $T=mg\cos\alpha+m|v|^2/l$; the consistent start gives $\lambda(0)=-g\cos\alpha_0/2=-3.468359$.
+Fix, one mass, one rod (\(l=1\)), \(\alpha_0=\pi/4\), \(\tau=0.01\), \(t\in[0,10]\), unknowns \((p_x,p_y,\lambda)\), \(mp''=mg+2\lambda p\), \(|p|^2=l^2\). Physically \(\lambda=-T/(2l)\) with the rod tension \(T=mg\cos\alpha+m|v|^2/l\); the consistent start gives \(\lambda(0)=-g\cos\alpha_0/2=-3.468359\).
 
-| Start | $\rho_\infty$ | reached $t$ | $\max\lvert c\rvert$ | $\max\lvert\lambda-\lambda_{\text{phys}}\rvert$, $t>1$ |
+| Start | \(\rho_\infty\) | reached \(t\) | \(\max\lvert c\rvert\) | \(\max\lvert\lambda-\lambda_{\text{phys}}\rvert\), \(t>1\) |
 |---|---:|---:|---:|---:|
-| consistent | 1.0 | 7.40 (Newton failed) | $6.3\times10^{-13}$ | $1.2\times10^{2}$ |
-| consistent | 0.8 | 10 | $1.3\times10^{-10}$ | $1.6\times10^{-3}$ |
-| inconsistent, $\lambda(0)=0$ | 1.0 | 2.60 (Newton failed) | $1.7\times10^{-13}$ | $1.1\times10^{2}$ |
-| inconsistent, $\lambda(0)=0$ | 0.8 | 10 | $1.3\times10^{-10}$ | $1.6\times10^{-3}$ |
+| consistent | 1.0 | 7.40 (Newton failed) | \(6.3\times10^{-13}\) | \(1.2\times10^{2}\) |
+| consistent | 0.8 | 10 | \(1.3\times10^{-10}\) | \(1.6\times10^{-3}\) |
+| inconsistent, \(\lambda(0)=0\) | 1.0 | 2.60 (Newton failed) | \(1.7\times10^{-13}\) | \(1.1\times10^{2}\) |
+| inconsistent, \(\lambda(0)=0\) | 0.8 | 10 | \(1.3\times10^{-10}\) | \(1.6\times10^{-3}\) |
 
 ![Pendulum as DAE](results/21.8.2_pendulum_dae/plots/pendulum_dae.png)
 
-With $\rho_\infty=0.8$, $\lambda$ follows the physical rod force (between $-7.779$ and $-3.467$; theory at the lowest point $-mg(3-2\cos\alpha_0)/(2l)=-7.778$), and even a wrong start value is damped out within about 1 s. With $\rho_\infty=1$ there is no numerical damping: the constraint row $\tfrac12c(x_{n+1})+\tfrac12c(x_n)=0$ only fixes the mean of two steps, so $\lambda$ develops an oscillation with period $2\tau$ that grows until Newton's method fails. For constrained systems we therefore need $\rho_\infty<1$.
+With \(\rho_\infty=0.8\), \(\lambda\) follows the physical rod force (between \(-7.779\) and \(-3.467\); theory at the lowest point \(-mg(3-2\cos\alpha_0)/(2l)=-7.778\)), and even a wrong start value is damped out within about 1 s. With \(\rho_\infty=1\) there is no numerical damping: the constraint row \(\tfrac12c(x_{n+1})+\tfrac12c(x_n)=0\) only fixes the mean of two steps, so \(\lambda\) develops an oscillation with period \(2\tau\) that grows until Newton's method fails. For constrained systems we therefore need \(\rho_\infty<1\).
 
 ### Building and running
 

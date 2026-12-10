@@ -98,3 +98,9 @@ add_executable(task20_6_4
     src/20.6.4_arenstorf_orbit.cpp
 )
 target_link_libraries(task20_6_4 PUBLIC nanoblas)
+
+# Task 20.6.5: Oregonator with explicit and implicit adaptive methods
+add_executable(task20_6_5
+    src/20.6.5_oregonator.cpp
+)
+target_link_libraries(task20_6_5 PUBLIC nanoblas)

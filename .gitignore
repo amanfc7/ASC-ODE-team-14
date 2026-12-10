@@ -41,3 +41,4 @@ demos/output*.txt
 
 build-venv
 build-wsl
+results/20.6.5_oregonator/explicit_solution.csv

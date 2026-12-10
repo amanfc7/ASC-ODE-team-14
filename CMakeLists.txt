@@ -74,3 +74,15 @@ add_executable(task21
 )
 target_link_libraries(task21 PUBLIC nanoblas)
 target_include_directories(task21 PRIVATE mechsystem)
+
+# Task 20.6.1:  Automatic step-size control
+add_executable(task20_6_1
+    src/20.6.1_adaptive_solver.cpp
+)
+target_link_libraries(task20_6_1 PUBLIC nanoblas)
+
+# Task 20.6.2: Bogacki-Shampine embedded Runge-Kutta method
+add_executable(task20_6_2
+    src/20.6.2_bogacki_shampine.cpp
+)
+target_link_libraries(task20_6_2 PUBLIC nanoblas)

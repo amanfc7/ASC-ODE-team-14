@@ -564,11 +564,11 @@ python3 src/19.5.1_compare_methods_plot.py
 
 The executable prints the Butcher tableau check, the Gauss points and the convergence tables, and writes the result files to the corresponding `results/19.5.x_.../` directories.
 
-# Automatic Step-Size Control – Exercise 20.6
+# 20.6 - Automatic Step-Size Control
 
 This part implements an adaptive ODE solver and tests its behaviour using the mass-spring system, the Bogacki–Shampine embedded Runge–Kutta pair, the Arenstorf orbit and the Oregonator chemical reaction system.
 
-## Adaptive solver implementation – Exercise 20.6.1
+## 20.6.1 - Adaptive solver implementation
 
 The interface `EmbeddedTimeStepper` extends `TimeStepper` with two functions:
 
@@ -633,7 +633,7 @@ This test confirms that a failed Newton iteration does not terminate the adaptiv
 
 The results are stored in `results/20.6.1_adaptive_solver/solution.csv` and `results/20.6.1_adaptive_solver/summary.csv`.
 
-## Bogacki–Shampine embedded Runge–Kutta method – Exercise 20.6.2
+## 20.6.2 - Bogacki–Shampine embedded Runge–Kutta method
 
 The explicit Runge–Kutta implementation in `src/explicitRK.hpp` is extended to support two sets of weights, $b$ and $\hat b$, while retaining the original constructor and `doStep` functionality used by the earlier Runge–Kutta exercises.
 
@@ -697,7 +697,7 @@ The measured orders approach 3 for the solution using $b$ and 2 for the solution
 
 The implementation and convergence results are in `src/20.6.2_bogacki_shampine.cpp` and `results/20.6.2_bogacki_shampine/convergence.csv`.
 
-## Testing adaptive step-size control – Exercise 20.6.3
+## 20.6.3 - Testing adaptive step-size control
 
 The adaptive solver is tested with the Bogacki–Shampine 3(2) pair on the mass-spring system. The integration interval is $0\leq t\leq2\pi$, and the initial step size is $0.1$.
 
@@ -721,7 +721,7 @@ The plot uses logarithmic axes and includes a reference line proportional to the
 
 The data is stored in `results/20.6.3_step_size_control/tolerance_results.csv`. The plot is generated using `src/20.6.3_plot_results.py`.
 
-## Arenstorf orbit – Exercise 20.6.4
+## 20.6.4 - Arenstorf orbit
 
 The Arenstorf orbit is used to test adaptive step-size control on a non-stiff problem with rapidly changing dynamics.
 
@@ -843,7 +843,7 @@ Both figures are saved in:
 
 The orbit plot shows the characteristic loop-shaped Arenstorf trajectory. The time-step plot shows that the solver varies the step size during the integration rather than using a single constant step.
 
-## Oregonator – Exercise 20.6.5
+## 20.6.5 - Oregonator
 
 The Oregonator is a stiff chemical reaction system. It is solved on the interval
 

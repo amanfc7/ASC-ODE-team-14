@@ -95,11 +95,42 @@ namespace ASC_ode
         xold->set(x);
         vold->set(v);
         aold->set(a);
+        dx = v;        // Exercise 21.8: current velocity and acceleration,
+        ddx = a;       // so that the callback can use them (e.g. for the energy)
         t += dt;
         if (callback) callback(t, x);
       }
     dx = v;
     ddx = a;
+  }
+
+
+  // Exercise 21.8.2: Stoermer-Verlet (velocity Verlet) for  x'' = rhs(x),
+  // rhs returns the acceleration M^{-1} F(x).
+  // Explicit: one evaluation of rhs per step, no Newton, no derivative.
+  //   v_{n+1/2} = v_n + dt/2 a(x_n)
+  //   x_{n+1}   = x_n + dt v_{n+1/2}
+  //   v_{n+1}   = v_{n+1/2} + dt/2 a(x_{n+1})
+  // Second order, symplectic (no energy drift), stable for dt * omega_max < 2.
+  inline void SolveODE_Verlet (double tend, int steps,
+                               VectorView<double> x, VectorView<double> dx,
+                               std::shared_ptr<NonlinearFunction> rhs,
+                               std::function<void(double,VectorView<double>)> callback = nullptr)
+  {
+    double dt = tend/steps;
+    Vector<> a(x.size());
+    rhs->evaluate (x, a);
+
+    double t = 0;
+    for (int i = 0; i < steps; i++)
+      {
+        dx += dt/2 * a;
+        x += dt * dx;
+        rhs->evaluate (x, a);
+        dx += dt/2 * a;
+        t += dt;
+        if (callback) callback(t, x);
+      }
   }
 }
 

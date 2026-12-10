@@ -514,3 +514,115 @@ python3 src/19.5.1_compare_methods_plot.py
 ```
 
 The executable prints the Butcher tableau check, the Gauss points and the convergence tables, and the comparison of 19.5.1, and writes the result files to `results/19.5.1_compare_methods/`, `results/19.5.2_butcher_check/`, `results/19.5.3_convergence/` and `results/19.5.4_gauss_points/`. The plot is saved in `results/19.5.3_convergence/plots/`.
+
+## Mechanical Systems – Exercise 21.8
+
+A mechanical system satisfies $Mx''=F(x)$; without friction the energy $E=\tfrac12 x'^TMx'+U(x)$ is constant. Rigid parts are modelled by constraints $c(x)=0$ with Lagrange multipliers:
+
+$$
+Mx'' = F(x) + \nabla c(x)^T\lambda, \qquad c(x) = 0 .
+$$
+
+The mass-spring classes and the solvers `SolveODE_Newmark` and `SolveODE_Alpha` (`mechsystem/`) were merged from the branch `Newmark` of the course repository.
+
+### Implemented and tested
+
+- **21.8.1 a) Examples** – the C++ example `mechsystem/mass_spring.cpp` (target `test_mass_spring`) runs; output in `results/21.8.1_examples/test_mass_spring_output.txt`. The Python example was not run: we did not build the pybind11 module `mass_spring` with our Windows toolchain (MinGW with Python 3.14 is not a supported combination for it), and our Linux environment has no pybind11 and no network access to install it.
+- **21.8.1 b) Distance constraints** (`mechsystem/mass_spring.hpp`) – `DistanceConstraint` (length, two connectors), `addConstraint`, state vector $(p,\lambda)$ of dimension $D\cdot n_{\text{masses}}+n_{\text{constraints}}$, constraint function $c=|p_1-p_2|^2-l^2$ (a polynomial: smooth, no square root), constraint force $\lambda\nabla c$, mass function `Projector(dim, 0, D*nm)`, and consistent initial values `ComputeConsistentStart` ($c''(0)=0$ gives a small linear system for $\lambda(0)$).
+- **21.8.1 c) Exact derivative** of `MSS_Function` (four $D\times D$ blocks per spring and per constraint, plus the constraint rows and columns); the professor's numerical derivative is kept as `evaluateDerivNumerical` for the test.
+- **21.8.1 d) Structures** (`src/21.8.1_structures.cpp`) – double pendulum with springs and with constraints, chain, spinning top, crane.
+- **21.8.2 e) `SolveODE_Verlet`** (`mechsystem/Newmark.hpp`) – Störmer–Verlet, explicit, one evaluation of the acceleration per step; energy of the pendulum over 1000 periods (`src/21.8.2_pendulum_energy.cpp`). The pendulum class of 18.6 was moved to `src/pendulum_ad.hpp` (the output of `pendulum` is unchanged).
+- **21.8.2 f) Stability limit of Störmer–Verlet** for a chain (`src/21.8.2_verlet_chain.cpp`), power iteration, NumPy check.
+- **21.8.2 g) Pendulum as DAE** with the generalized-$\alpha$ method (`src/21.8.2_pendulum_dae.cpp`).
+
+All parts are run by one executable, `task21` (`src/21.8_mechanical_main.cpp`). The details are on the documentation page `docs/sites/mechanical.md`.
+
+### Exact derivative – Exercise 21.8.1 c)
+
+For a spring with $d=p_1-p_2$, $r=|d|$: $\partial F_1/\partial d = -K$ with $K = k\big[(1-\tfrac{l}{r})I + \tfrac{l}{r^3}dd^T\big]$, giving $-K, +K, +K, -K$ at the four block positions. A constraint gives $\pm2\lambda I$ at the same positions, the columns $\pm2d$ and the rows $\pm2d^T$.
+
+| System (5 random states) | $\max\lvert J_{\text{exact}}-J_{\text{num}}\rvert$ | relative |
+|---|---:|---:|
+| 2D: 3 masses, 2 springs, 2 constraints | $4.4\times10^{-7}$ | $\le 2.2\times10^{-8}$ |
+| 3D: 4 masses, 5 springs, 3 constraints | $1.4\times10^{-6}$ | $\le 1.2\times10^{-8}$ |
+
+A relative difference of $10^{-8}$ is the accuracy of central differences with $\varepsilon=10^{-8}$ (`results/21.8.1_jacobian_check/jacobian_check.csv`).
+
+### Constrained structures – Exercises 21.8.1 b), d)
+
+Generalized-$\alpha$ with $\rho_\infty=0.8$ and consistent initial values (`results/21.8.1_structures/summary.csv`):
+
+| Structure | masses | springs | constraints | $\max\lvert c\rvert$ | $\max\lvert E-E(0)\rvert$ |
+|---|---:|---:|---:|---:|---:|
+| double pendulum, springs | 2 | 2 | 0 | – | $1.1\times10^{-4}$ |
+| double pendulum, constraints | 2 | 0 | 2 | $3.2\times10^{-12}$ | $3.4\times10^{-3}$ |
+| chain | 6 | 0 | 6 | $3.2\times10^{-12}$ | $4.2\times10^{-2}$ |
+| spinning top | 3 | 0 | 6 | $8.3\times10^{-13}$ | $1.5\times10^{-3}$ |
+| crane | 11 | 20 | 1 | $5.3\times10^{-15}$ | $2.6\times10^{-5}$ |
+
+![Double pendulum](results/21.8.1_structures/plots/double_pendulum.png)
+
+![Chain](results/21.8.1_structures/plots/chain.png)
+
+![Spinning top](results/21.8.1_structures/plots/spinning_top.png)
+
+![Crane](results/21.8.1_structures/plots/crane.png)
+
+The constraints hold to $10^{-12}$ or better; the energy loss is the numerical damping of $\rho_\infty=0.8$. The spinning top (tip fixed, 3 masses on a ring, 6 rods, rotating start $v=\omega\times p$, $|\omega|=30$, tilt $0.3$) precesses with a measured mean rate of $1.701$ rad/s; rigid-body theory for steady precession, $Mgh=\Omega(I_3\omega_3-I_1\Omega\cos\theta)$, gives $1.744$ rad/s (our top also nutates, so the rates need not agree exactly). The crane (beams = springs with $k=10^4$) vibrates around its deflected position (tip displacement between 0 and $-0.33$) while the load swings on its rope.
+
+### Pendulum energy over 1000 periods – Exercise 21.8.2 e)
+
+$l=1$, $g=9.81$, $\alpha_0=\pi/4$, period $T=4\sqrt{l/g}\,K(\sin\frac{\alpha_0}{2})=2.0862558726$ s (elliptic integral via the arithmetic-geometric mean), $\tau=T/100$, 100 000 steps, $E=\tfrac12\alpha'^2-\tfrac{g}{l}\cos\alpha$, $E(0)=-6.93671752$:
+
+| Method | $E$ after 1000 periods | $\min E-E(0)$ | $\max E-E(0)$ |
+|---|---:|---:|---:|
+| Explicit Euler | 1931.34 | 0 | $+1947.4$ |
+| Implicit Euler | $-9.81$ | $-2.873$ | 0 |
+| Crank–Nicolson | $-6.93689$ | $-3.0\times10^{-4}$ | $+2.5\times10^{-10}$ |
+| Störmer–Verlet | $-6.93867$ | $-2.9\times10^{-3}$ | 0 |
+
+![Pendulum energy](results/21.8.2_pendulum_energy/plots/pendulum_energy.png)
+
+Explicit Euler gains energy (the pendulum starts to rotate), implicit Euler loses it (the pendulum comes to rest at $E=-g/l$). Crank–Nicolson and Störmer–Verlet have no drift: the energy error oscillates with the motion and is as large after 1000 periods as in the first period. Störmer–Verlet is explicit and cheap, but its energy error is larger and its step size is limited.
+
+### Stability limit of Störmer–Verlet – Exercise 21.8.2 f)
+
+Hanging chain of 10 masses ($m=1$) and springs ($l=1$, $k=1000$). The equilibrium is found with Newton's method (exact derivative); the eigenvalues of $-J$ at the equilibrium are $\omega_i^2$; Störmer–Verlet is stable for $\tau\omega_{\max}<2$. The experiment starts with a perturbation of size $10^{-3}$, runs 20 000 steps, and does a bisection on $\tau$ (unstable if a coordinate moves further than 1).
+
+| Quantity | Value |
+|---|---:|
+| $\omega_{\max}^2$ (power iteration, 196 iterations) | 3911.145611572 |
+| $\omega_{\max}^2$ (`numpy.linalg.eigvals`) | relative difference $6.5\times10^{-14}$ |
+| $\tau_{\max}=2/\omega_{\max}$ | 0.0319799664 |
+| $\tau_{\max}$ measured (bisection) | 0.0319799731 (relative difference $2.1\times10^{-7}$) |
+
+![Stoermer-Verlet stability](results/21.8.2_verlet_chain/plots/verlet_stability.png)
+
+### Pendulum as DAE – Exercise 21.8.2 g)
+
+Fix, one mass, one rod ($l=1$), $\alpha_0=\pi/4$, $\tau=0.01$, $t\in[0,10]$, unknowns $(p_x,p_y,\lambda)$, $mp''=mg+2\lambda p$, $|p|^2=l^2$. Physically $\lambda=-T/(2l)$ with the rod tension $T=mg\cos\alpha+m|v|^2/l$; the consistent start gives $\lambda(0)=-g\cos\alpha_0/2=-3.468359$.
+
+| Start | $\rho_\infty$ | reached $t$ | $\max\lvert c\rvert$ | $\max\lvert\lambda-\lambda_{\text{phys}}\rvert$, $t>1$ |
+|---|---:|---:|---:|---:|
+| consistent | 1.0 | 7.40 (Newton failed) | $6.3\times10^{-13}$ | $1.2\times10^{2}$ |
+| consistent | 0.8 | 10 | $1.3\times10^{-10}$ | $1.6\times10^{-3}$ |
+| inconsistent, $\lambda(0)=0$ | 1.0 | 2.60 (Newton failed) | $1.7\times10^{-13}$ | $1.1\times10^{2}$ |
+| inconsistent, $\lambda(0)=0$ | 0.8 | 10 | $1.3\times10^{-10}$ | $1.6\times10^{-3}$ |
+
+![Pendulum as DAE](results/21.8.2_pendulum_dae/plots/pendulum_dae.png)
+
+With $\rho_\infty=0.8$, $\lambda$ follows the physical rod force (between $-7.779$ and $-3.467$; theory at the lowest point $-mg(3-2\cos\alpha_0)/(2l)=-7.778$), and even a wrong start value is damped out within about 1 s. With $\rho_\infty=1$ there is no numerical damping: the constraint row $\tfrac12c(x_{n+1})+\tfrac12c(x_n)=0$ only fixes the mean of two steps, so $\lambda$ develops an oscillation with period $2\tau$ that grows until Newton's method fails. For constrained systems we therefore need $\rho_\infty<1$.
+
+### Building and running
+
+```bash
+cmake -S . -B build
+cmake --build build --target task21
+./build/task21
+python3 src/21.8.1_structures_plot.py
+python3 src/21.8.2_pendulum_energy_plot.py
+python3 src/21.8.2_verlet_chain_plot.py
+python3 src/21.8.2_pendulum_dae_plot.py
+```
+
+The executable prints the Jacobian check, the structure summary, the energies, the stability limit and the DAE results, and writes the result files to `results/21.8.1_jacobian_check/`, `results/21.8.1_structures/`, `results/21.8.2_pendulum_energy/`, `results/21.8.2_verlet_chain/` and `results/21.8.2_pendulum_dae/`; the plots are saved in the `plots/` subfolders.

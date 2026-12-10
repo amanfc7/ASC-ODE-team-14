@@ -1,0 +1,2 @@
+masses,stiffness,mass,omega_max_sq,power_iterations,omega_max,tau_theory,tau_measured,relative_difference,steps_per_run
+10,1000,1,3911.1456115720248,196,62.539152629149243,0.031979966403763015,0.031979973054364556,2.0796149244608681e-07,20000

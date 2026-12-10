@@ -62,3 +62,15 @@ add_executable(task19
     src/19.5.4_gauss_points.cpp
 )
 target_link_libraries(task19 PUBLIC nanoblas)
+
+# Exercise 21.8: mechanical systems (one executable for all parts)
+add_executable(task21
+    src/21.8_mechanical_main.cpp
+    src/21.8.1_jacobian_check.cpp
+    src/21.8.1_structures.cpp
+    src/21.8.2_pendulum_energy.cpp
+    src/21.8.2_verlet_chain.cpp
+    src/21.8.2_pendulum_dae.cpp
+)
+target_link_libraries(task21 PUBLIC nanoblas)
+target_include_directories(task21 PRIVATE mechsystem)

@@ -391,7 +391,7 @@ The explicit solution CSV is very large (approximately 1.7 GB), so it is retaine
 
 ## Building and running – Exercise 20
 
-Configure the project:
+How to configure the project:
 
 ```bash
 cmake -S . -B build

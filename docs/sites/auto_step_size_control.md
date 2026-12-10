@@ -149,7 +149,7 @@ The final-time error decreases as the requested tolerance is reduced. Each tenfo
 
 **Final-time error versus requested tolerance**
 
-![Adaptive step-size control: Error vs tolerance](results/20.6.3_step_size_control/error_vs_tolerance.png)
+![Adaptive step-size control: Error vs tolerance](../../results/20.6.3_step_size_control/error_vs_tolerance.png)
 
 The plot uses logarithmic axes and includes a reference line proportional to the requested tolerance.
 
@@ -213,7 +213,6 @@ $$
 \frac{1}{384400}.
 $$
 
-
 ### Adaptive Bogacki–Shampine results
 
 The Bogacki–Shampine 3(2) pair is used with adaptive step-size control. A numerical reference solution is calculated with a tighter tolerance of $10^{-7}$, and the adaptive run uses a tolerance of $10^{-6}$.
@@ -262,11 +261,11 @@ The error values are measured relative to the numerical reference solution, rath
 
 **Orbit trajectory**
 
-![Arenstorf orbit trajectory](results/20.6.4_arenstorf_orbit/plots/arenstorf_orbit.png)
+![Arenstorf orbit trajectory](../../results/20.6.4_arenstorf_orbit/plots/arenstorf_orbit.png)
 
 **Adaptive time-step size over time**
 
-![Adaptive time-step size over time](results/20.6.4_arenstorf_orbit/plots/timestep_over_time.png)
+![Adaptive time-step size over time](../../results/20.6.4_arenstorf_orbit/plots/timestep_over_time.png)
 
 1. **Orbit trajectory:** plots $x_1(t)$ against $x_2(t)$, showing the spacecraft's trajectory in the rotating coordinate system. The start and end points are marked.
 2. **Adaptive time-step history:** plots the accepted time step $\tau$ against time $t$, showing how the solver changes the step size in response to the dynamics.
@@ -337,6 +336,7 @@ where:
 Here, yᵢ_high and yᵢ_low denote the high- and low-order numerical solutions, respectively, and yᵢ is the current solution value.
 
 A step is accepted when the scaled error is at most **1**. Otherwise, the step is rejected and the time step is reduced.
+
 A step is accepted when the scaled error is at most 1.
 
 ### Methods compared
@@ -377,7 +377,7 @@ The close agreement of the final concentrations indicates that both methods prod
 
 The concentrations are plotted on a logarithmic vertical scale to show variables with very different magnitudes.
 
-![Oregonator concentrations: explicit and implicit methods](results/20.6.5_oregonator/plots/concentrations.png)
+![Oregonator concentrations: explicit and implicit methods](../../results/20.6.5_oregonator/plots/concentrations.png)
 
 The plot shows the evolution of all five concentrations for both numerical methods. The observed concentration behaviour is:
 

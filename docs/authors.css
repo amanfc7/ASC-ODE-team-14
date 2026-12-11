@@ -1,8 +1,13 @@
-/* Keep each author together and add spacing between authors */
-.myst-fm-author {
-  display: inline-block;
-  margin-right: 1rem;
-  margin-bottom: 0.5rem;
+/* Print one author per row without wrapping their name and email */
+.myst-fm-authors-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.myst-fm-author-item {
+  display: block !important;
   white-space: nowrap;
 }
 

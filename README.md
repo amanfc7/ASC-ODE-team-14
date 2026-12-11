@@ -1,4 +1,11 @@
-# ASC-ODE:
+Exercise 3: ASC-ODE (Numerical Methods for Ordinary Differential Equations)
+Team - 14
+
+    Bhardwaj Aman - 12333472
+    Sodhi Muskan - 12436439
+    Thakre Yash - 12537785
+    Undre Sanket - 12347493
+
 A package for solving ordinary differential equations
 
 Read the [documentation](https://tuwien-asc.github.io/ASC-ODE/)

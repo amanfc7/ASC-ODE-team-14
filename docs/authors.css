@@ -1,13 +1,17 @@
-/* Add spacing between author names */
+/* Keep each author together and add spacing between authors */
 .myst-fm-author {
+  display: inline-block;
   margin-right: 1rem;
+  margin-bottom: 0.5rem;
+  white-space: nowrap;
 }
 
-/* Display team email addresses as visible text in the MyST author section. */
+/* Hide default email icon */
 .myst-fm-author-icon-email {
   display: none;
 }
 
+/* Display team email addresses */
 .myst-fm-author-icon-link[href="mailto:e12333472@student.tuwien.ac.at"]::after {
   content: "(e12333472@student.tuwien.ac.at)";
   margin-left: 0.25rem;

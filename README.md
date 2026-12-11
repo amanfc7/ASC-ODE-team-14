@@ -6,9 +6,9 @@ Team - 14
     Thakre Yash - 12537785
     Undre Sanket - 12347493
 
-The documentation can be accessed using this link: 
+The documentation can be accessed using this link: https://amanfc7.github.io/ASC-ODE-team-14/
 
-A package for solving ordinary differential equations: https://amanfc7.github.io/ASC-ODE-team-14/ 
+A package for solving ordinary differential equations: 
 
 Read the [documentation](https://tuwien-asc.github.io/ASC-ODE/)
 

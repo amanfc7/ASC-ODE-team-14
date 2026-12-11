@@ -1,3 +1,8 @@
+/* Add spacing between author names */
+.myst-fm-author {
+  margin-right: 1rem;
+}
+
 /* Display team email addresses as visible text in the MyST author section. */
 .myst-fm-author-icon-email {
   display: none;
